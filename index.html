@@ -51,6 +51,7 @@ h2{font:500 1.5rem/1.2 var(--display);margin:0 0 8px}
 .warn{color:var(--mute);font-size:.82rem;line-height:1.55;margin-top:12px}
 .warn strong{color:var(--text)}
 #status,#ocrStatus{color:var(--mute);font-size:.9rem;min-height:1.3em}
+label.btn.busy{pointer-events:none;opacity:.9;white-space:normal;line-height:1.25}
 
 /* Controls */
 button:not(.codebtn),label.btn{display:block;width:100%;text-align:center;border:1px solid var(--accent);border-radius:8px;padding:12px 16px;font:600 .95rem var(--ui);background:var(--accent);color:var(--accent-t);cursor:pointer;transition:background-color .15s,border-color .15s}
@@ -415,48 +416,11 @@ select.ph{font-weight:700;color:#1b1750}
 #welcome[data-done="1"] #wlWiz,#welcome[data-done="1"] #wlSkip{display:none}
 #welcome:not([data-done="1"]) #wlEnter{display:none}
 
-/* Tour */
-#tour{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;max-width:560px;margin:0 auto;background:linear-gradient(180deg,#cfe6ff 0%,#efe8ff 60%,#fff4f0 100%);overflow:hidden}
-#tour[hidden]{display:none}
-.tvtop{display:flex;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 4px}
-#tour .tvx,#tour .tvm{all:unset;cursor:pointer;font-size:2rem;line-height:1;padding:2px 10px;color:#4a4580}
-#tour .tvm{font-size:1.3rem}
-.tvprog{flex:1;display:flex;gap:5px}
-.tvprog i{flex:1;height:6px;border-radius:99px;background:rgba(80,70,180,.18)}
-.tvprog i.on{background:var(--grad)}
-.tvstage{flex:1;display:grid;place-items:center;min-height:0;position:relative}
-.tvtext{padding:0 26px 8px;text-align:center}
-.tvtext h2{font:800 1.7rem/1.1 var(--display);margin:0 0 8px;letter-spacing:-.02em;color:#1b1750}
-.tvtext p{margin:0 auto;max-width:34ch;font-size:1.05rem;line-height:1.45;color:#3a3670}
-.tvfoot{display:flex;gap:10px;padding:12px 18px calc(16px + env(safe-area-inset-bottom,0px))}
-.tvfoot button{flex:1}.tvfoot #tvBack{flex:0 0 32%}.tvfoot #tvBack[hidden]{display:none}
 .tph{width:min(150px,38vw);aspect-ratio:3/5;border:6px solid #2b2560;border-radius:26px;background:#fff;position:relative;overflow:hidden;box-shadow:0 18px 40px rgba(43,37,96,.28);animation:tvfloat 4s ease-in-out infinite}
 .tph::before{content:"";position:absolute;top:5px;left:50%;width:30%;height:5px;margin-left:-15%;border-radius:9px;background:#2b2560;opacity:.8}
 .tg{display:grid;gap:4px;padding:20px 8px 8px;grid-template-columns:repeat(7,1fr)}
 .tg b{aspect-ratio:1;border-radius:6px;background:#e3e8f7;animation:tvpop .5s both}
 .tg b.e{background:#ffc83d}.tg b.l{background:#8db4ff}.tg b.n{background:#b79cff}.tg b.a{background:#7ee0c0}
-.tvsp{position:absolute;font-size:1.6rem;animation:tvfloat 3s ease-in-out infinite}
-.tvbadge{position:absolute;font-size:2.2rem;filter:drop-shadow(0 4px 8px rgba(40,30,120,.3));animation:tvbob 2.4s ease-in-out infinite}
-.tvscan{position:absolute;left:0;right:0;height:14px;background:linear-gradient(transparent,rgba(99,102,241,.55),transparent);animation:tvscan 2.2s ease-in-out infinite}
-.tvwk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;width:min(300px,82vw)}
-.tvwk b{aspect-ratio:.8;border-radius:12px;display:grid;place-items:center;font:800 1.2rem var(--ui);color:#222;animation:tvpop .5s both}
-.tvtick{position:absolute;width:64px;height:64px;border-radius:50%;background:#22b07d;color:#fff;font:800 2rem/64px var(--ui);text-align:center;animation:tvtick 3s ease-in-out infinite;box-shadow:0 10px 24px rgba(34,176,125,.45)}
-.tvev{position:absolute;left:8px;right:8px;border-radius:7px;height:20px;animation:tvdrop 3.2s cubic-bezier(.3,.8,.3,1) infinite}
-.tvpay{font:800 2.6rem/1 var(--display);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.tvcoin{font-size:3rem;animation:tvbob 1.6s ease-in-out infinite;display:block;text-align:center}
-.tvswap{display:flex;gap:20px;align-items:center}
-.tvswap b{width:70px;height:70px;border-radius:18px;display:grid;place-items:center;font:800 1.8rem var(--ui);color:#222;position:relative}
-.tvswap .s1{animation:tvs1 3.6s ease-in-out infinite}.tvswap .s2{animation:tvs2 3.6s ease-in-out infinite}
-.tvdot{position:absolute;bottom:6px;left:50%;margin-left:-6px;width:12px;height:12px;border-radius:50%;background:#e5484d;box-shadow:0 0 0 2px #fff;animation:tvpop 3.6s ease-in-out infinite}
-.tvicon{width:130px;height:130px;border-radius:30px;box-shadow:0 18px 40px rgba(43,37,96,.3);animation:tvbob 2.8s ease-in-out infinite}
-@keyframes tvfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@keyframes tvbob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
-@keyframes tvpop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1);opacity:1}}
-@keyframes tvscan{0%,100%{top:12%}50%{top:82%}}
-@keyframes tvtick{0%,35%{transform:scale(0);opacity:0}50%{transform:scale(1.15);opacity:1}60%,90%{transform:scale(1);opacity:1}100%{opacity:0;transform:scale(1)}}
-@keyframes tvdrop{0%{transform:translateY(-120px);opacity:0}25%{transform:translateY(0);opacity:1}85%{transform:translateY(0);opacity:1}100%{opacity:0}}
-@keyframes tvs1{0%,15%{transform:translateX(0)}45%,75%{transform:translateX(90px)}100%{transform:translateX(0)}}
-@keyframes tvs2{0%,15%{transform:translateX(0)}45%,75%{transform:translateX(-90px)}100%{transform:translateX(0)}}
 @media(prefers-reduced-motion:reduce){#tour *{animation:none!important}}
 
 #setup[data-mode="wiz"]{background:linear-gradient(180deg,#e9f2ff,#f6f2ff);align-items:stretch}
@@ -472,29 +436,8 @@ select.ph{font-weight:700;color:#1b1750}
 #updBar button{width:auto!important;min-width:0!important;padding:9px 18px!important;border-radius:999px!important;background:#fff!important;color:#1f1b4d!important;box-shadow:none!important}
 @media(min-width:760px){#updBar{bottom:20px}}
 
-/* Tour polish */
-.tvstage{padding-bottom:0}
-.tvstage::before,.tvstage::after{content:"";position:absolute;border-radius:50%;filter:blur(30px);opacity:.55;pointer-events:none}
-.tvstage::before{width:240px;height:240px;left:-60px;top:6%;background:#bcd9ff;animation:tvdrift 14s ease-in-out infinite}
-.tvstage::after{width:200px;height:200px;right:-50px;bottom:22%;background:#e6d4ff;animation:tvdrift 17s ease-in-out infinite reverse}
-@keyframes tvdrift{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-24px)}}
-.tvart{position:absolute;inset:0 0 104px 0;display:grid;place-items:center;animation:tvin .55s cubic-bezier(.2,.8,.3,1) both}
-@keyframes tvin{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
-.tvguide{position:absolute;left:14px;right:14px;bottom:6px;display:flex;align-items:flex-end;gap:10px}
-.tvav{flex:none;width:86px;height:86px;border-radius:50%;border:4px solid #fff;box-shadow:0 8px 20px rgba(43,37,96,.3);background-color:#7cc4fa;background-repeat:no-repeat;animation:tvbob 3.2s ease-in-out infinite}
-.tvbub{position:relative;background:#fff;color:#1b1750;font:700 .95rem/1.3 var(--ui);padding:10px 14px;border-radius:18px 18px 18px 4px;box-shadow:0 8px 20px rgba(43,37,96,.18);margin-bottom:22px;max-width:230px;animation:tvpop .5s .35s both}
-.tvbub::before{content:"";position:absolute;left:-8px;bottom:0;border:8px solid transparent;border-right-color:#fff;border-bottom-color:#fff;border-left:0;border-top:0}
-.tvhd{position:absolute;top:14px;left:0;right:0;height:22px;background:var(--grad);display:flex;align-items:center;padding:0 9px;color:#fff;font:800 8px var(--ui);letter-spacing:.02em}
-.tvbtn{position:absolute;left:12px;right:12px;bottom:12px;height:20px;border-radius:99px;background:var(--grad);display:grid;place-items:center;color:#fff;font:800 8px var(--ui)}
 .tg{padding:42px 8px 8px}
 .tg b.f{animation:tvfill 3.6s ease-in-out infinite}
-@keyframes tvfill{0%,18%{background:#e3e8f7}34%,100%{background:var(--c)}}
-.tvflash{position:absolute;inset:0;background:#fff;animation:tvflash 2.6s ease-out infinite;pointer-events:none}
-@keyframes tvflash{0%,70%{opacity:0}74%{opacity:.95}100%{opacity:0}}
-.tvconf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.tvconf i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:tvconf 3.4s linear infinite}
-@keyframes tvconf{0%{transform:translateY(-10px) rotate(0)}100%{transform:translateY(560px) rotate(540deg)}}
-.tvdays{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:0 8px;font:700 7px var(--ui);color:#7a7aa8;text-align:center;position:absolute;top:40px;left:0;right:0}
 .tg.w{padding-top:52px}
 
 /* ---- 1.6.0 calmer look: blue leads, the gradient is kept for the one main button on a screen ---- */
@@ -534,44 +477,9 @@ button.ok{background:#168a57!important;color:#fff!important;border-color:#168a57
 button.bad{background:#c43d4b!important;color:#fff!important;border-color:#c43d4b!important}
 @media (prefers-reduced-motion:reduce){.busy::before{animation:none}}
 
-/* ---- Tour (one flowing story) ---- */
-#tour{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;max-width:560px;margin:0 auto;background:linear-gradient(180deg,#cfe6ff,#eef2ff 55%,#f7efff);overflow:hidden}
-#tour[hidden]{display:none}
-.twtop{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 4px;z-index:3}
-#tour .twb{all:unset;cursor:pointer;font-size:2rem;line-height:1;padding:2px 10px;color:#4a4580}#tour .twb.sm{font-size:1rem}
-.twbar{flex:1;height:5px;border-radius:99px;background:rgba(80,70,180,.18);overflow:hidden}.twbar i{display:block;height:100%;width:0;background:var(--grad);transition:width .4s linear}
-.twphwrap{flex:1;min-height:0;display:grid;place-items:center;padding:4px 0}
-.twph{position:relative;border-radius:30px;background:#16143a;box-shadow:0 18px 40px rgba(43,37,96,.35)}
-.twscr{position:absolute;left:7px;top:7px;width:390px;height:844px;overflow:hidden;border-radius:24px;background:#fff;transform-origin:top left}
-.twscr iframe{width:390px;height:844px;border:0;pointer-events:none;display:block}
-.twflash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}.twflash.go{animation:twfl .5s ease-out}
-@keyframes twfl{0%{opacity:.95}100%{opacity:0}}
-.twring{position:absolute;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;border:5px solid rgba(255,200,61,.95);background:rgba(255,200,61,.3);opacity:0;pointer-events:none}.twring.go{animation:twrg .6s ease-out}
-@keyframes twrg{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(1.5)}}
-.twboss{position:absolute;inset:0;background:#f4f6fb;font:600 14px system-ui,sans-serif;color:#1c2a4d;padding:46px 14px 14px}
-.twboss h3{margin:0 0 4px;font:800 22px system-ui,sans-serif}.twboss small{color:#6b7a99;display:block;margin-bottom:12px}
-.twboss .g{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.twboss .g b{aspect-ratio:1;display:grid;place-items:center;border-radius:6px;background:#fff;border:1px solid #d5dcec;font-size:13px}
-.twboss .g b.h{background:transparent;border:0;aspect-ratio:auto;color:#6b7a99;font-size:11px}
-.twcap{min-height:58px;padding:6px 22px;text-align:center;font:700 1rem/1.3 var(--ui);color:#1b1750;display:flex;align-items:center;justify-content:center;z-index:2}
-.twcap span{background:rgba(255,255,255,.82);border-radius:14px;padding:7px 14px;box-shadow:0 4px 14px rgba(43,37,96,.12)}
-.twcap.f span{border-bottom:3px solid #ff8fb0}.twcap.m span{border-bottom:3px solid #6fa8ff}
-.twroom{position:relative;height:30vh;min-height:190px;flex:none;background:linear-gradient(#e9f3ff 0 68%,#cfdcf5 68%);overflow:hidden}
-.twwin{position:absolute;left:34%;top:8%;width:32%;height:40%;border-radius:10px;background:linear-gradient(#bfe3ff,#e8f6ff);border:5px solid #fff;box-shadow:0 4px 12px rgba(43,37,96,.12)}
-.twbench{position:absolute;left:0;right:0;bottom:30%;height:8px;background:#b9c6e6}
-.twbench .mug{position:absolute;bottom:8px;left:44%;width:16px;height:18px;border-radius:3px 3px 6px 6px;background:#ffc83d}.twbench .mug.m2{left:50%;background:#8db4ff}.twbench .kettle{position:absolute;bottom:8px;left:56%;width:26px;height:24px;border-radius:12px 12px 4px 4px;background:#9aa7c9}
-.twch{position:absolute;bottom:0;width:36%;height:96%;transition:transform 2s ease-out;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
-.twch.m{left:5%}.twch.f{right:5%;transform:translateX(150%)}.twch.f.in{transform:none}
-.twch svg,.twch img{height:100%;width:auto;max-width:100%}
-.twch.sp{animation:twsp .7s ease-in-out infinite}.twch.ex{animation:twex .5s ease-in-out infinite}
-@keyframes twsp{50%{transform:translateY(-4px)}}@keyframes twex{50%{transform:translateY(-12px)}}
-.twch.f.in.sp{animation-name:twsp}
-.twch .tp{fill:#9fb4ff}.twch.tap .tp{fill:#ffd24d}
-.twend{position:absolute;inset:0;z-index:5;background:rgba(240,244,255,.98);display:grid;place-items:center;padding:24px}
-.twend[hidden]{display:none}
-.twendbox{width:100%;max-width:380px;text-align:center;display:grid;gap:12px}
-.twendbox h2{font:800 1.8rem/1.1 var(--display);margin:0;color:#1b1750}.twendbox p{margin:0;color:#3a3670}
 @media(prefers-reduced-motion:reduce){.twch,.twch.sp,.twch.ex{animation:none!important;transition:none!important}}
 #page-planner{--tile:"📅"}
+.calbar .btn,.calbar button{width:100%;box-sizing:border-box;text-align:center}
 .plnav{display:grid;grid-template-columns:48px 1fr 48px;gap:8px;align-items:center}
 .plnav button{width:auto;min-width:0;padding:8px 0;font-size:1.4rem;line-height:1}
 .pltitle{text-align:center;line-height:1.25}.pltitle strong{display:block}
@@ -613,7 +521,7 @@ button.bad{background:#c43d4b!important;color:#fff!important;border-color:#c43d4
   <h2>Add your roster</h2>
   <p class="hint">Pick your roster screenshot. <span class="cfg" data-k="name"></span> reads the shifts for you.</p>
   <p class="hint priv">🔒 Your picture stays on this phone. Check the dates and codes before saving.</p>
-  <label class="btn" for="file">📷 Choose roster screenshot</label>
+  <label class="btn" for="file" id="fileBtn">📷 Choose roster screenshot</label>
   <input id="file" type="file" accept="image/*">
   <div id="ocrStatus" class="hint" role="status" style="margin-top:10px">No screenshot selected.</div>
 <button type="button" id="rvReopen" hidden style="margin-top:10px">Check my roster</button>
@@ -658,14 +566,15 @@ button.bad{background:#c43d4b!important;color:#fff!important;border-color:#c43d4
   <div id="clashBox" hidden style="margin-top:14px"></div>
   <h3 style="margin-top:18px">Save to your calendar</h3>
   <div class="stack">
-    <button id="gcAdd" hidden>📅 Google Calendar</button>
-    <button id="msAdd" class="sec" hidden>📅 Outlook</button>
+    <button id="calConnect" hidden>📅 Connect your calendar</button>
+    <button id="gcAdd" hidden>📅 Update my Google Calendar</button>
+    <button id="msAdd" class="sec" hidden>📅 Update my Outlook calendar</button>
     <button id="icsAdd" class="sec" hidden>📅 Apple Calendar</button>
     <button id="dl" class="sec" hidden>⬇ Spreadsheet (CSV)</button>
     <button id="clearRoster" class="sec">🗑 Clear this roster</button>
   </div>
   <p class="warn" id="calLockNote" hidden>Adding shifts to a calendar is part of the paid app. <a href="#plan">Unlock it</a></p>
-  <p class="hint">Google and Outlook: adding again updates, never duplicates. Apple and CSV: import once only.</p>
+  <p class="hint">Google and Outlook: updating again changes shifts, never duplicates them. Apple and CSV: import once only.</p>
 </div>
 
 <div class="card"><h2>Roster Planner</h2><p class="hint" style="margin:0 0 10px">Mark the shifts you would like next roster, with your calendar events and public holidays alongside.</p><a class="nextlink" href="#planner">Open the Roster Planner &rarr;</a></div>
@@ -799,17 +708,10 @@ button.bad{background:#c43d4b!important;color:#fff!important;border-color:#c43d4
     <label class="chk"><input type="checkbox" id="rl_fOn"><span>Warn me about more than <input id="rl_f" type="number" min="1" max="14" step="1" style="width:60px;display:inline-block"> shifts in a fortnight</span></label>
     </details>
   </details>
-    <h2 style="margin-top:18px">Change history</h2>
-  <div id="changeHistory" class="hint">No changes recorded yet.</div>
-  <h2 style="margin-top:18px">Family calendar</h2>
-  <label class="btn sec" for="cal">Load calendar file (.ics)</label>
-  <input id="cal" type="file" accept=".ics,text/calendar">
-  <details style="margin-top:10px"><summary>More settings</summary>
-  <div class="set"><label for="buf">Travel time around shifts (minutes)</label><input id="buf" type="number" value="30"></div>
-  <p class="hint">Travel time kept free around a shift. 0 = flag only events that overlap it.</p>
-  </details>
-  <p class="hint" id="calst">No calendar loaded yet.</p>
-  <p class="hint">Connect Google Calendar (Setup tab) or load an .ics file to check clashes.</p>
+  <button type="button" id="histToggle" class="sec" style="margin-top:16px" hidden>Show me previous swaps</button>
+  <div id="histWrap" hidden><h2 style="margin-top:14px">Previous swaps</h2><div id="changeHistory" class="hint">No changes recorded yet.</div></div>
+  <div class="calbar" id="swCalBar" hidden></div>
+  <p class="hint" id="calst"></p>
 </div>
 
 
@@ -821,9 +723,8 @@ button.bad{background:#c43d4b!important;color:#fff!important;border-color:#c43d4
 <a class="hubrow" href="#calendar"><span class="hi">📅</span><span class="ht"><strong>Calendar</strong><small id="hubCal">Not connected</small></span><span class="hg">&rsaquo;</span></a>
 <a href="#" role="button" class="hubrow" id="hubPay"><span class="hi">💰</span><span class="ht"><strong>Pay point and deductions</strong><small id="hubPayS">Not set</small></span><span class="hg">&rsaquo;</span></a>
 <a href="#" role="button" class="hubrow" id="hubTimes"><span class="hi">⏱</span><span class="ht"><strong>Shift times</strong><small id="hubTimesS"></small></span><span class="hg">&rsaquo;</span></a>
-<a class="hubrow" href="#help"><span class="hi">💙</span><span class="ht"><strong>Help and backup</strong><small>Report a problem, back up, install</small></span><span class="hg">&rsaquo;</span></a>
+<a class="hubrow" href="#help"><span class="hi">💙</span><span class="ht"><strong>Help</strong><small>Report a problem, get help</small></span><span class="hg">&rsaquo;</span></a>
 <a class="hubrow" href="#plan"><span class="hi">✨</span><span class="ht"><strong>Your plan</strong><small id="hubPlan"></small></span><span class="hg">&rsaquo;</span></a>
-<a href="#" role="button" class="hubrow" id="hubTour"><span class="hi">▶</span><span class="ht"><strong>How it works</strong><small>A 1-minute tour</small></span><span class="hg">&rsaquo;</span></a>
 <a href="#" role="button" class="hubrow" id="hubWiz"><span class="hi">🪄</span><span class="ht"><strong>Run setup again</strong><small>Step by step</small></span><span class="hg">&rsaquo;</span></a>
 </div>
 </section>
@@ -835,7 +736,8 @@ button.bad{background:#c43d4b!important;color:#fff!important;border-color:#c43d4
   <h2>Reminders</h2>
   <div class="set"><label for="calAlarm">Remind me before each shift</label><select id="calAlarm" style="grid-column:2"><option value="">Calendar’s default</option><option value="30">30 minutes before</option><option value="60">1 hour before</option><option value="120">2 hours before</option></select></div>
   <div class="set"><label for="offNote">Add days off as all-day notes (RDO, leave)</label><input id="offNote" type="checkbox" checked style="grid-column:2"></div>
-  <p class="hint">Reminders apply to Google, Outlook and the calendar file. Day-off notes show you as free.</p>
+  <div class="set"><label for="buf">Travel time around shifts (minutes)</label><input id="buf" type="number" value="30"></div>
+  <p class="hint">Reminders apply to Google, Outlook and the calendar file. Day-off notes show you as free. Travel time is kept free around a shift when checking clashes (0 = only events that overlap it).</p>
 </div>
 <div class="card" id="gcal">
   <h2>Google Calendar</h2>
@@ -889,6 +791,10 @@ button.bad{background:#c43d4b!important;color:#fff!important;border-color:#c43d4
   <p class="hint">Download the file, then tap it to add. Works with most calendar apps.</p>
   <div class="stack" style="margin-top:12px"><button id="icsGo">📅 Apple Calendar</button></div>
   <p class="hint" id="icsMsg" role="status"></p>
+  <details style="margin-top:10px"><summary>Check clashes using a calendar file instead</summary>
+    <p class="hint">If you don’t connect Google or Outlook, load a calendar file (.ics) exported from your calendar app.</p>
+    <label class="btn sec" for="cal">Load calendar file (.ics)</label><input id="cal" type="file" accept=".ics,text/calendar">
+  </details>
   <details><summary>How to add it</summary>
     <ol class="steps">
       <li><strong>iPhone or iPad:</strong> tap the downloaded file, then <strong>Add All</strong>.</li>
@@ -904,9 +810,8 @@ button.bad{background:#c43d4b!important;color:#fff!important;border-color:#c43d4
 </section>
 <section class="view" id="page-help" aria-label="Help">
 <p class="backlink"><a href="#settings">&lsaquo; Setup</a></p>
-<header class="pagehead"><h2>Help</h2><p>Get help, back up, install.</p></header>
+<header class="pagehead"><h2>Help</h2><p>Get help or report a problem.</p></header>
 
-<div class="card" id="tourCard"><h2>How it works</h2><p class="hint">A short animated tour of the app.</p><div class="stack"><button type="button" class="sec" id="helpTour">▶ Watch the tour</button></div></div>
 <div class="card" id="report">
   <h2>Report a problem</h2>
   <p class="hint">Opens an email with details filled in. You can edit it before sending.</p>
@@ -931,13 +836,9 @@ button.bad{background:#c43d4b!important;color:#fff!important;border-color:#c43d4
 </div>
 
 <div class="card" id="backup">
-  <h2>Back up and restore</h2>
-  <p class="hint">Your data lives only on this phone. A backup file lets you move to a new phone. It is never sent to us.</p>
-  <div class="stack" style="margin-top:12px">
-    <button id="bkSave" class="sec">Download a backup</button>
-    <label class="btn sec" for="bkFile">Restore from a backup</label><input id="bkFile" type="file" accept=".json,application/json">
-    <button id="bkWipe" class="sec">Delete all my data from this device</button>
-  </div>
+  <h2>Clear my personal data</h2>
+  <p class="hint">This removes your roster and settings from Roster Hero only. Nothing else on your phone is touched.</p>
+  <div class="stack" style="margin-top:12px"><button id="bkWipe" class="sec">Clear my personal data from Roster Hero</button></div>
   <p class="hint" id="bkMsg" role="status"></p>
 </div>
 
@@ -1089,7 +990,7 @@ button.bad{background:#c43d4b!important;color:#fff!important;border-color:#c43d4
 <h3>Keeping it safe</h3>
 <p>Payments run through Stripe’s secure checkout, and we never see your card. Anything we hold is kept with the providers above. If we find out about a breach that is likely to cause you serious harm, we’ll tell you and the regulator as the law requires.</p>
 <h3>Your choices</h3>
-<p>You can see, correct or ask us to delete the information we hold about you by emailing <span class="cfg" data-k="supportEmail"></span>. To erase what’s on your phone, use “Delete all my data from this device” in Help. We aim to follow the Australian Privacy Principles.</p>
+<p>You can see, correct or ask us to delete the information we hold about you by emailing <span class="cfg" data-k="supportEmail"></span>. To erase what’s on your phone, use “Clear my personal data from Roster Hero” in Help. We aim to follow the Australian Privacy Principles.</p>
 <h3>Changes</h3>
 <p>If we change this policy we’ll update the date above and tell you in the app if the change matters.</p>
 <p class="next"><a class="nextlink" href="#roster">&larr; Back to the app</a></p>
@@ -1108,6 +1009,7 @@ button.bad{background:#c43d4b!important;color:#fff!important;border-color:#c43d4
     <div class="set"><label for="plStart">First day of the period</label><input id="plStart" type="date"></div>
   </details>
   <p class="hint" id="plSrc" style="margin:10px 0 0"></p>
+  <div class="calbar" id="plCalBar" hidden></div>
 </div>
 
 <div class="card" id="plHol" hidden>
@@ -1221,14 +1123,6 @@ button.bad{background:#c43d4b!important;color:#fff!important;border-color:#c43d4
   <div class="rvbody" id="rvBody"></div>
   <div class="rvfoot"><button type="button" class="sec" id="rvBack">&lsaquo; Back</button><button type="button" id="rvNext"></button></div>
 </div>
-<div id="tour" hidden role="dialog" aria-modal="true" aria-label="How it works">
-  <div class="twtop"><button type="button" class="twb" id="twX" aria-label="Close">&times;</button><div class="twbar" aria-hidden="true"><i id="twBar"></i></div><button type="button" class="twb sm" id="twPause" aria-label="Pause or play">&#10074;&#10074;</button></div>
-  <div class="twphwrap" id="twPhWrap"><div class="twph" id="twPh"><div class="twscr" id="twScr"><iframe id="twDemo" name="rhdemo" title="Roster Hero demo" tabindex="-1"></iframe><div class="twboss" id="twBoss" hidden></div><div class="twflash" id="twFlash"></div><div class="twring" id="twRing"></div></div></div></div>
-  <div class="twcap" id="twCap" aria-live="polite"></div>
-  <div class="twroom" id="twRoom"><div class="twwin"></div><div class="twbench"><i class="mug"></i><i class="mug m2"></i><i class="kettle"></i></div>
-    <div class="twch f" id="twF"></div><div class="twch m" id="twM"></div></div>
-  <div class="twend" id="twEnd" hidden><div class="twendbox"><h2>Getting started is simple</h2><p>Follow the setup wizard once, then you’re good to go.</p><button type="button" id="twWiz">✨ Take me to the setup wizard</button><button type="button" class="sec" id="twSolo">Go solo</button><button type="button" class="sec" id="twAgain">&#8635; Watch again</button></div></div>
-</div>
 <div id="welcome" hidden role="dialog" aria-modal="true" aria-labelledby="wlTitle">
   <div class="wlhero" aria-hidden="true">
     <div class="wlimg"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="800" height="1421" decoding="async" onerror="this.parentNode.parentNode.classList.add('noimg')">
@@ -1252,7 +1146,7 @@ button.bad{background:#c43d4b!important;color:#fff!important;border-color:#c43d4
       <div class="wlopts">
         <button id="wlWiz">✨ Set me up <small>2 min</small></button>
         <button id="wlEnter">Open my roster</button>
-        <div class="wllinks"><a href="#" id="wlTour">▶ How it works</a><a href="#" id="wlSkip">Skip, go straight in</a></div>
+        <div class="wllinks"><a href="#" id="wlSkip">Skip, go straight in</a></div>
       </div>
     </div>
     <div class="wlfirst">
@@ -1272,11 +1166,6 @@ button.bad{background:#c43d4b!important;color:#fff!important;border-color:#c43d4
 <nav class="tabbar" aria-label="Pages"><a href="#roster"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16"/></svg><span>Roster</span></a><a href="#pay"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6 12h.01M18 12h.01"/></svg><span>Pay</span></a><a href="#swaps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg><span>Swap</span></a><a href="#planner"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3M13 14h3M8 17.5h3"/></svg><span>Planner</span></a><a href="#settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg><span>Setup</span></a></nav>
 
 <script>
-/* Tour demo mode: the tour runs the real app in a hidden frame named rhdemo, with its own memory-only storage so a user's saved data is never touched. */
-if(window.name==="rhdemo"){(function(){var m={rosterTerms:JSON.stringify({v:"2026-11-21",t:new Date().toISOString()}),rosterSkip:"1",rosterGuide:"off",rosterFix155:"1",rosterFix161:"1",rosterWorkCalAsk:"no",rosterWorkCalAskM:"no",rosterHeroN:"0"};
-var sh={getItem:function(k){return Object.prototype.hasOwnProperty.call(m,k)?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]},clear:function(){m={}},key:function(i){return Object.keys(m)[i]||null}};
-Object.defineProperty(sh,"length",{get:function(){return Object.keys(m).length}});
-try{Object.defineProperty(window,"localStorage",{value:sh,configurable:true})}catch(e){}window.__rhDemo=1})()}
 /* Start-up safety net (1.6.7): if the app fails to start, show what went wrong instead of a blank screen. */
 (function(){var errs=[];
 window.addEventListener("error",function(e){errs.push((e.message||"error")+(e.lineno?" (line "+e.lineno+")":""))});
@@ -1293,7 +1182,7 @@ window.addEventListener("load",function(){setTimeout(function(){
 })();
 </script>
 <script>
-const APP_CONFIG={name:"Roster Hero",version:"1.8.0",preview:true,ratesUpdated:"19 November 2026",supportEmail:"pekinmichael@gmail.com",businessName:"Roster Hero",abn:"36 119 705 048"}; // setup_roster.py fills these in
+const APP_CONFIG={name:"Roster Hero",version:"1.9.0",preview:true,ratesUpdated:"19 November 2026",supportEmail:"pekinmichael@gmail.com",businessName:"Roster Hero",abn:"36 119 705 048"}; // setup_roster.py fills these in
 const SHIFTS={E:{name:"Early",s:"07:00",e:"15:30"},L:{name:"Late",s:"13:00",e:"21:30"},N:{name:"Night",s:"21:00",e:"07:30"},N2:{name:"Night",s:"21:00",e:"07:30"}};
 const ORDER=["E","L","N","N2","X","A"];
 const COL={E:["#ffc83d","#2a1c00"],L:["#8db4ff","#0b1d4d"],N:["#b79cff","#25104f"],N2:["#b79cff","#25104f"],X:["#e3e8f7","#3a4570"],A:["#7ee0c0","#08382b"]};
@@ -1462,7 +1351,7 @@ function draw(){
   const cnt={};days.forEach(x=>cnt[x.code]=(cnt[x.code]||0)+1);
   const work=days.filter(x=>SHIFTS[x.code]).length;
   $("sum").textContent=n+" days read · "+work+" shifts ("+Object.keys(cnt).sort().map(k=>cnt[k]+" "+k).join(", ")+")"+(n!==28?" · Heads up: a roster period is normally 28 days.":"");
-  $("dl").hidden=!work;$("gcAdd").hidden=!work;$("msAdd").hidden=!work;$("icsAdd").hidden=!work;
+  window.calBtnsWork=work>0;calBtns();
   pay();
   buildSwap();
   persist();
@@ -1592,8 +1481,14 @@ $("addShift").addEventListener("click",()=>{
   if(i>=0)days[i].code=code;else days.push({date:d,code});
   days.sort((a,b)=>a.date-b.date);$("chk").hidden=false;status("Saved "+v+" as "+code+".");draw();
 });
+function histUI(){
+  const t=$("histToggle"),w=$("histWrap");if(!t||!w)return;
+  if(!changeLog.length){t.hidden=true;w.hidden=true;return}
+  t.hidden=false;t.textContent=w.hidden?"Show me previous swaps ("+changeLog.length+")":"Hide previous swaps";
+}
+$("histToggle").addEventListener("click",()=>{$("histWrap").hidden=!$("histWrap").hidden;histUI()});
 function renderHistory(){
-  const box=$("changeHistory");if(!box)return;box.innerHTML="";
+  const box=$("changeHistory");if(!box)return;box.innerHTML="";histUI();
   if(!changeLog.length){box.textContent="No changes recorded yet.";return}
   [...changeLog].reverse().forEach((r,idx)=>{
     const card=document.createElement("div");card.className="ph";card.style.borderLeftColor=r.status==="Confirmed"?"var(--accent)":"#d97706";
@@ -1727,7 +1622,7 @@ function scanClashes(loaded){
   const mk=(t,c,b)=>{const d=document.createElement("div");d.className="ph"+(c?" bad":"");if(b)d.style.fontWeight="600";d.textContent=t;box.appendChild(d)};
   if(!calEvents.length){
     if(GC.cals.length&&!loaded&&!clashBusy){clashBusy=true;mk("Checking your calendar for clashes…");gcLoadEvents().catch(()=>{}).finally(()=>{clashBusy=false});return}
-    setClashUI([]);mk(GC.cals.length?"No events found in your calendar for these dates.":"Connect a calendar (Setup tab) to check these shifts for clashes.");return;
+    setClashUI([]);mk(GC.cals.length?"No events found in your calendar for these dates.":"Connect your calendar to check these shifts for clashes.");return;
   }
   const inst=instances(),hits=[];
   const hk=new Set();
@@ -3007,7 +2902,7 @@ async function gcAfterConnect(skipAsk){
   gcChecks();lsSet("rosterGcOn","1");
   $("gcConn").hidden=false;$("gcConnect").hidden=true;
   gcMsg("Connected to Google Calendar.");
-  wcBtn();
+  wcBtn();if(window.calBarAll){calBarAll();calBtns()}
   await gcLoadEvents();
   if(!skipAsk)gcWorkSetup(false);
 }
@@ -3046,6 +2941,7 @@ async function gcLoadEvents(range){
     }while(page&&++guard<8);
   }
   calEvents=out;
+  try{lsSet("rosterCalCache",JSON.stringify({at:Date.now(),src:"Google Calendar",items:out.map(e=>({t:e.t,s:e.s.getTime(),e:e.e.getTime(),a:e.all?1:0}))}))}catch(e){}
   $("calst").textContent="Checking clashes against "+out.length+" events from Google Calendar.";
   gcMsg("Connected. "+out.length+" events read from "+use.length+" calendars for clash checks.");
   if(days.length)swapCalc();
@@ -3111,7 +3007,7 @@ $("gcSync").addEventListener("click",()=>gcSync());
 $("gcRefresh").addEventListener("click",()=>runBtn("gcRefresh","Reloading events…",()=>gcLoadEvents().then(()=>"Events reloaded"),"Events reloaded").catch(e=>gcMsg(e.message)));
 $("gcOut").addEventListener("click",()=>{
   try{if(GC.token&&window.google&&google.accounts)google.accounts.oauth2.revoke(GC.token,()=>{})}catch(e){}
-  GC.token=null;GC.client=null;GC.cals=[];calEvents=[];lsSet("rosterGcOn","");$("gcConn").hidden=true;$("gcConnect").hidden=false;$("calst").textContent="No calendar loaded yet.";gcMsg("Disconnected.");if(days.length)swapCalc();
+  GC.token=null;GC.client=null;GC.cals=[];calEvents=[];lsSet("rosterGcOn","");$("gcConn").hidden=true;$("gcConnect").hidden=false;$("calst").textContent="No calendar loaded yet.";gcMsg("Disconnected.");try{localStorage.removeItem("rosterCalCache")}catch(e){}if(days.length)swapCalc();if(window.calBarAll){calBarAll();calBtns()}
 });
 $("offNote").checked=offOn();
 $("offNote").addEventListener("change",()=>{try{localStorage.setItem("rosterOffNotes",$("offNote").checked?"1":"0")}catch(e){}});
@@ -3234,10 +3130,12 @@ async function msAfterConnect(){
   MS.cals.forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=c.name+(c.isDefaultCalendar?" (main)":"");if(c.isDefaultCalendar)o.selected=true;sel.appendChild(o)});
   $("msConn").hidden=false;$("msConnect").hidden=true;msMsg("Connected to Outlook.");
   msWorkSetup(false);
+  if(window.calBarAll){calBarAll();calBtns()}
 }
 function msDisconnect(){
   MS.at=null;MS.rt=null;MS.exp=0;MS.cals=[];try{localStorage.removeItem("heroMsAuth")}catch(e){}
   $("msConn").hidden=true;$("msConnect").hidden=false;
+  if(window.calBarAll){calBarAll();calBtns()}
   msMsg("Disconnected. To remove access completely, remove "+APP_CONFIG.name+" in your Microsoft account’s app permissions.");
 }
 const msIso=d=>d.toISOString().slice(0,19);
@@ -3479,36 +3377,17 @@ $("rpCopy").addEventListener("click",async()=>{
 
 /* ---------- Help: backup, restore, delete ---------- */
 function ownKeys(){const k=[];try{for(let i=0;i<localStorage.length;i++){const n=localStorage.key(i);if(n&&n.indexOf("roster")===0)k.push(n)}}catch(e){}return k}
-function backupJSON(){const data={};ownKeys().forEach(k=>data[k]=lsGet(k));return JSON.stringify({app:"roster",format:1,version:APP_CONFIG.version,exported:new Date().toISOString(),data},null,1)}
-function restoreFromText(text){
-  let o;try{o=JSON.parse(text)}catch(e){throw new Error("That file isn’t a Roster backup.")}
-  if(!o||o.app!=="roster"||!o.data||typeof o.data!=="object")throw new Error("That file isn’t a Roster backup.");
-  ownKeys().forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
-  Object.keys(o.data).forEach(k=>{if(k.indexOf("roster")===0&&typeof o.data[k]==="string")lsSet(k,o.data[k])});
-}
-$("bkSave").addEventListener("click",()=>{
-  const d=new Date(),name="roster-backup-"+d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+".json";
-  const url=URL.createObjectURL(new Blob([backupJSON()],{type:"application/json"})),a=document.createElement("a");
-  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
-  $("bkMsg").textContent="Backup downloaded as "+name+". Keep it somewhere safe: it contains your roster and settings.";
-});
-$("bkFile").addEventListener("change",async e=>{
-  const f=e.target.files[0];e.target.value="";if(!f)return;
-  try{
-    const t=await f.text();JSON.parse(t);
-    if(!confirm("Replace the roster and settings on this device with this backup?"))return;
-    restoreFromText(t);location.hash="#roster";location.reload();
-  }catch(err){$("bkMsg").textContent=err.message||"Couldn’t restore that file."}
-});
 $("bkWipe").addEventListener("click",()=>{
-  if(!confirm("Delete your saved roster, settings and change history from this device? This can’t be undone. Download a backup first if you might want it."))return;
+  if(!confirm("Clear your roster, settings and change history from Roster Hero? Nothing else on your phone is touched. This can’t be undone."))return;
   ownKeys().forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});msDisconnect();try{localStorage.removeItem(PLAN_KEYS.email)}catch(e){}location.hash="#roster";location.reload();
 });
 
 /* ---------- Help: install, about, offline support ---------- */
 let deferredInstall=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("installBtn").hidden=false});
-addEventListener("appinstalled",()=>{$("installBtn").hidden=true;deferredInstall=null});
+const isInstalled=()=>{try{return matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches||navigator.standalone===true}catch(e){return false}};
+if(isInstalled())$("install").hidden=true;
+addEventListener("appinstalled",()=>{$("installBtn").hidden=true;deferredInstall=null;$("install").hidden=true});
 $("installBtn").addEventListener("click",async()=>{if(!deferredInstall)return;deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;$("installBtn").hidden=true});
 if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&!(navigator.standalone))$("iosHint").hidden=false;
 $("appName").textContent=APP_CONFIG.name;document.querySelector('meta[name="apple-mobile-web-app-title"]').content=APP_CONFIG.name;$("abVer").textContent=APP_CONFIG.version;$("abRates").textContent=APP_CONFIG.ratesUpdated;
@@ -3901,165 +3780,6 @@ $("wzShot").addEventListener("click",()=>{suApply();lsSet("rosterWizTimes","1");
 function syncLanding(){$("welcome").dataset.done=(lsGet("rosterSetupDone")||lsGet("rosterSkip"))?"1":""}
 $("wlWiz").addEventListener("click",()=>{entered=true;flow();wzOpen()});
 $("wlSkip").addEventListener("click",e=>{e.preventDefault();lsSet("rosterSkip","1");entered=true;flow()});
-$("wlTour").addEventListener("click",e=>{e.preventDefault();tourOpen()});
-
-
-/* ---------- Tour: one flowing story (two nurses, the real app on the big phone) ---------- */
-const TOUR={audio:false,dir:"tour/",img:{}};   // img: {f:"tour/f.png",m:"tour/m.png"} once the AI pictures exist; until then simple placeholder figures are drawn
-const TOUR_DAYS="L X X L X E E X X N X L L E E X X X L L E X N X E L X E".split(" ");   // made-up roster, never real
-const TW={run:0,paused:false,sp:1,W:null,n:0,total:44};
-const twq=id=>document.getElementById(id);
-function twFig(kind){
-  const f=kind==="f",hair=f?"#7b4a2d":"#3b2a20";
-  return '<svg viewBox="0 0 100 230" role="img" aria-label="'+(f?"Female":"Male")+' nurse (placeholder picture)">'
-   +'<ellipse cx="50" cy="224" rx="30" ry="4" fill="rgba(43,37,96,.18)"/>'
-   +'<rect x="33" y="128" width="14" height="82" rx="6" fill="#1d2d6b"/><rect x="53" y="128" width="14" height="82" rx="6" fill="#1d2d6b"/>'
-   +'<ellipse cx="38" cy="214" rx="11" ry="5" fill="#fff"/><ellipse cx="62" cy="214" rx="11" ry="5" fill="#fff"/>'
-   +'<rect x="'+(f?28:25)+'" y="46" width="'+(f?44:50)+'" height="88" rx="16" fill="#27408f"/>'
-   +'<rect x="'+(f?20:15)+'" y="52" width="12" height="62" rx="6" fill="#27408f"/><rect x="'+(f?68:73)+'" y="52" width="12" height="62" rx="6" fill="#27408f"/>'
-   +'<path d="M42 48 q8 36 16 0" fill="none" stroke="#6b7a99" stroke-width="2.5"/>'
-   +'<circle cx="50" cy="28" r="16" fill="#f1c7a5"/>'
-   +(f?'<circle cx="50" cy="9" r="8" fill="'+hair+'"/><path d="M34 26 q16-22 32 0 q-16-8-32 0z" fill="'+hair+'"/>':'<path d="M34 24 q16-20 32 0 q-3-6-16-7 q-13 1-16 7z" fill="'+hair+'"/>')
-   +'<circle cx="44" cy="30" r="1.8" fill="#2b2560"/><circle cx="56" cy="30" r="1.8" fill="#2b2560"/><path d="M44 37 q6 5 12 0" fill="none" stroke="#2b2560" stroke-width="1.6" stroke-linecap="round"/>'
-   +'<rect class="tp" x="'+(f?60:63)+'" y="84" width="15" height="26" rx="3" stroke="#16143a" stroke-width="1.5"/>'
-   +'<text x="50" y="160" text-anchor="middle" font-size="7" fill="#9fb4ff" font-family="system-ui,sans-serif">placeholder</text></svg>';
-}
-function twChars(){
-  ["f","m"].forEach(k=>{const el=twq(k==="f"?"twF":"twM");el.innerHTML=TOUR.img[k]?'<img alt="" src="'+TOUR.img[k]+'">':twFig(k);el.className="twch "+k})
-}
-function twWait(ms,id){return new Promise((res,rej)=>{let left=ms/TW.sp,last=Date.now();const tick=()=>{if(id!==TW.run)return rej("stop");const n=Date.now();if(!TW.paused)left-=n-last;last=n;if(left<=0)res();else setTimeout(tick,40)};tick()})}
-function twFit(){const w=twq("twPhWrap"),h=w.clientHeight-14,wd=w.clientWidth-30,k=Math.max(.2,Math.min(h/(844+14),wd/(390+14)));twq("twScr").style.transform="scale("+k+")";const p=twq("twPh");p.style.width=(390*k+14)+"px";p.style.height=(844*k+14)+"px"}
-async function twSay(id,who,text,min){
-  const c=twq("twCap");c.className="twcap "+who;c.replaceChildren();const sp=document.createElement("span");sp.textContent=text;c.appendChild(sp);
-  twq("twF").classList.toggle("sp",who==="f");twq("twM").classList.toggle("sp",who==="m");
-  TW.n++;twq("twBar").style.width=Math.min(100,TW.n/TW.total*100)+"%";
-  await twWait(Math.max(min||1700,text.length*55+800),id);
-  twq("twF").classList.remove("sp");twq("twM").classList.remove("sp");
-}
-async function twTap(id,sel,who,real){
-  const W=TW.W;if(!W)return;let el=typeof sel==="string"?W.document.querySelector(sel):sel;
-  if(!el||!el.getClientRects().length){await twWait(300,id);return}
-  try{el.scrollIntoView({block:"center"})}catch(e){}
-  await twWait(150,id);
-  const r=el.getBoundingClientRect(),ring=twq("twRing");
-  ring.style.left=(r.left+r.width/2)+"px";ring.style.top=(r.top+r.height/2)+"px";ring.classList.remove("go");void ring.offsetWidth;ring.classList.add("go");
-  const ch=twq(who==="f"?"twF":"twM");ch.classList.add("tap");setTimeout(()=>ch.classList.remove("tap"),450);
-  el.style.transition="transform .12s,filter .12s";el.style.transform="scale(.95)";el.style.filter="brightness(.88)";
-  await twWait(280,id);el.style.transform="";el.style.filter="";
-  if(real){try{el.click()}catch(e){}await twWait(250,id)}
-}
-const twEv=(code)=>{try{return TW.W.eval(code)}catch(e){return null}};
-function twBoss(show){
-  const b=twq("twBoss");if(!show){if(TW.W)b.hidden=true;return}b.hidden=false;
-  const cells=["M","T","W","T","F","S","S"].map(d=>'<b class="h">'+d+'</b>').join("")+TOUR_DAYS.map(c=>'<b>'+c+'</b>').join("");
-  b.innerHTML='<h3>My roster</h3><small>Example roster for the tour</small><div class="g">'+cells+'</div>';
-}
-async function twFlash(id){const f=twq("twFlash");f.classList.remove("go");void f.offsetWidth;f.classList.add("go");await twWait(550,id)}
-async function twDemoInit(id){
-  const f=twq("twDemo"),note=twq("twBoss");TW.W=null;
-  if(/^https?:$/.test(location.protocol)){
-    try{
-      await Promise.race([new Promise(res=>{f.onload=res;f.src=location.href.split("#")[0]}),twWait(8000,id)]);
-      const W=f.contentWindow;void W.document;
-      for(let i=0;i<80&&!W.__rhReady;i++)await twWait(100,id);
-      if(W.__rhReady){TW.W=W;twEv('entered=true;flow();gcApi=async()=>({items:[]});msApi=async()=>({value:[]});days=[];ocrDraft=[];');W.location.hash="#roster";await twWait(300,id);return}
-    }catch(e){if(e==="stop")throw e}
-  }
-  // no live view (opened as a file, or it could not load): the story still plays, with a note on the phone
-  f.removeAttribute("src");note.hidden=false;
-  note.innerHTML='<h3>Roster Hero</h3><small>The live app view shows here when you open Roster Hero from its web address.</small>';
-}
-async function twStory(id){
-  const F="f",M="m",say=(w,t,m)=>twSay(id,w,t,m),tap=(s,w,r)=>twTap(id,s,w,r),w=ms=>twWait(ms,id);
-  twChars();twBoss(false);twq("twEnd").hidden=true;twq("twBar").style.width="0";TW.n=0;
-  await twDemoInit(id);twFit();
-  const Wn=()=>TW.W;
-  // 1 walk in
-  twq("twF").classList.add("in");await w(1200);
-  await say(F,"Looks like the new roster is out.");
-  await say(M,"Ugh. Here we go again.");
-  await say(F,"Not this time. Watch this.");
-  // 2 calendar first
-  twEv('wzOpen()');await w(500);
-  await say(F,"Step one, connect your calendar. It makes its own Work roster calendar, so your shifts never get mixed up with your life.",2600);
-  await tap("#wzGcal",M);twEv('GC.cals=[{id:"primary",primary:true,accessRole:"owner",summary:"Calendar"}];wzCalMsg();');await w(500);
-  await say(M,"And that works with Google, Outlook, Apple?");
-  await say(F,"All three. And it checks for clashes, so no more double-booking.");
-  await tap("#wzNext",M,1);twEv('GC.cals=[];');
-  // 3 pay point, salary sacrifice
-  await say(F,"Step two, tell it your pay point. That's how it works out your pay.");
-  twEv('var o=$("su_pp").options;if(o.length>4)$("su_pp").value=o[4].value;');await tap("#su_pp",M);
-  await tap("#wzNext",M,1);
-  await say(F,"Then your salary sacrifice and pre-tax deductions, so the take-home is closer to the real thing.",2400);
-  await tap("#su_yes",M,1);
-  await say(M,"I'll add my meals and entertainment.");
-  await tap('#suChips [data-t="meals"]',M,1);twEv('[...document.querySelectorAll("#suList .su_a")].forEach(e=>{if(!(+e.value>0))e.value="40"})');
-  await say(F,"And I've got my car lease in there.");
-  await tap('#suChips [data-t="car"]',F,1);twEv('[...document.querySelectorAll("#suList .su_a")].forEach(e=>{if(!(+e.value>0))e.value="310"})');
-  await say(M,"Done. That was quick.");
-  await tap("#wzNext",M,1);
-  // 4 screenshot
-  await say(F,"Now, open BOSS and screenshot your roster.");
-  twBoss(true);await w(900);await twFlash(id);
-  await say(F,"Back in Roster Hero, pick the screenshot. It reads the whole thing for you.",2300);
-  twBoss(false);await tap("#wzShot",F);
-  twEv('suApply&&0;closeSetup();');twEv('location.hash="#roster";');await w(500);
-  twEv('$("ocrStatus").textContent="Reading your screenshot…";');await w(900);
-  twEv('days='+JSON.stringify(TOUR_DAYS.map((c,i)=>c))+'.map((c,i)=>({date:new Date(2026,10,16+i),code:c}));ocrDraft=days.map(x=>({date:x.date,code:x.code}));$("chk").hidden=false;draw();$("ocrStatus").textContent="Screenshot read. Please check the results carefully before saving.";');
-  await say(M,"No typing at all?");
-  await say(F,"None. And it reads it on your phone, so your roster goes nowhere.");
-  // shift times
-  twEv('var b=$("stBox");b.open=true;');await w(300);twEv('$("stBox").scrollIntoView({block:"start"})');
-  await say(F,"Then check your shift times match your roster. Nights are the one to look at.");
-  // 5 check each week
-  twEv('rvOpen(0)');await w(500);
-  await say(M,"Why check it? Doesn't it just get it right?");
-  await say(F,"Nearly always, but it can misread a code, and this is where you catch it. It's your roster, so you get the final say.",2800);
-  await tap(".rvbody .codebtn",M,1);
-  await say(M,"Fair enough.");
-  await say(F,"Tap a day to change it. When the week looks right, move on.");
-  for(let i=0;i<5;i++){await tap("#rvNext",M,1);await w(450)}
-  // 6 into calendar
-  twEv('rvClose();location.hash="#roster";$("gcConn").hidden=false;$("gcAdd").hidden=false;scrollTo(0,0);');await w(400);
-  await say(F,"One tap and every shift and day off goes into your Work roster calendar.",2300);
-  twEv('btnState($("gcAdd"),"work","Adding to Google Calendar…")');await tap("#gcAdd",F);await w(1200);
-  twEv('btnState($("gcAdd"),"ok","Added to Google Calendar")');
-  await say(M,"My whole month, sorted.");
-  // 7 pay
-  twEv('location.hash="#pay";pay();scrollTo(0,0);');await w(600);
-  await say(F,"Then the Pay tab. Penalties, public holidays, overtime, all in there.");
-  await say(M,"Wow. So I'll know what's coming before payday.");
-  await say(F,"A good estimate. It's not payroll, but it's close enough to plan with.");
-  // 8 swap
-  twEv('location.hash="#swaps";buildSwap();scrollTo(0,0);');await w(600);
-  await say(M,"Hey, can you swap shifts with me on the 20th?");
-  await say(F,"Let me check. Sure, that works for me.",1900);
-  twEv('$("sd0").value="4";$("sc0").value="E";swapCalc();');await w(900);
-  await say(F,"And the test shows pay, rules and clashes before you say yes. No guessing.",2300);
-  twEv('$("swapply").hidden=false;');
-  twEv('btnState($("swapply"),"work","Updating calendar…")');await tap("#swapply",M);await w(1200);
-  twEv('btnState($("swapply"),"ok","Saved · calendar updated")');await w(600);
-  // 9 close
-  twEv('location.hash="#roster";');
-  twq("twM").classList.add("ex");
-  await say(M,"This is so much simpler than what I've been doing.");
-  await say(F,"And the setup is a one-off. Next month it's just screenshot, check, add.");
-  twq("twM").classList.remove("ex");
-  await say(M,"What about the pay? Is that official?");
-  await say(F,"It's an estimate, not payroll, and Roster Hero isn't made by or connected with SA Health or BOSS. It's just here to save you the maths.",3200);
-  await say(F,"Getting started is easy. Follow the setup wizard once, then you're good to go.",2500);
-  twq("twBar").style.width="100%";twq("twEnd").hidden=false;
-}
-function twStart(){TW.run++;TW.paused=false;twq("twPause").innerHTML="&#10074;&#10074;";twq("twF").classList.remove("in");const id=TW.run;twStory(id).catch(e=>{if(e!=="stop")console.error(e)})}
-function tourOpen(){$("tour").hidden=false;document.body.style.overflow="hidden";twChars();twFit();twStart()}
-function tourClose(){TW.run++;$("tour").hidden=true;twq("twDemo").removeAttribute("src");TW.W=null;if($("setup").hidden&&$("welcome").hidden&&$("rv").hidden)document.body.style.overflow=""}
-$("twX").addEventListener("click",tourClose);
-$("twPause").addEventListener("click",()=>{TW.paused=!TW.paused;$("twPause").innerHTML=TW.paused?"&#9654;":"&#10074;&#10074;"});
-$("twAgain").addEventListener("click",twStart);
-$("twWiz").addEventListener("click",()=>{tourClose();entered=true;flow();wzOpen()});
-$("twSolo").addEventListener("click",()=>{tourClose();lsSet("rosterSkip","1");entered=true;flow()});
-addEventListener("resize",()=>{if(!$("tour").hidden)twFit()});
-addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("tour").hidden)tourClose()});
 
 
 var entered=false;
@@ -4121,7 +3841,7 @@ flow();
   function setOff(v){lsSet("rosterGuide",v?"off":"on");if(v)clear();else{flag={pp:false,sac:false};tick()}syncAgain()}
   function clear(){if(cur)cur.classList.remove("gl");cur=null;curKey="";bub.hidden=true}
   function pick(){
-    const wl=$("welcome"),su=$("setup");if(vis($("rv"))||vis($("bx"))||$("setup").dataset.mode==="wiz"||vis($("tour")))return null;
+    const wl=$("welcome"),su=$("setup");if(vis($("rv"))||vis($("bx"))||$("setup").dataset.mode==="wiz")return null;
     if(vis(wl)){
       if(wl.classList.contains("back"))return null;
       if(!$("wlAgree").checked)return{k:"agree",el:$("wlAgree").closest("label"),t:"Tick this box to agree to the Terms and Privacy policy.",pref:"below"};
@@ -4208,8 +3928,6 @@ function renderHub(){
 }
 window.renderHub=renderHub;
 $("hubWiz").addEventListener("click",e=>{e.preventDefault();wzOpen()});
-$("helpTour").addEventListener("click",()=>tourOpen());
-$("hubTour").addEventListener("click",e=>{e.preventDefault();tourOpen()});
 $("hubPay").addEventListener("click",e=>{e.preventDefault();openSetup()});
 $("hubTimes").addEventListener("click",e=>{e.preventDefault();go("roster");const b=$("stBox");b.open=true;setTimeout(()=>b.scrollIntoView({block:"start"}),80)});
 /* ---------- Plan the next roster: wish list with calendar events and public holidays alongside ---------- */
@@ -4247,13 +3965,36 @@ $("hubTimes").addEventListener("click",e=>{e.preventDefault();go("roster");const
     }
     return out.map(ev=>({t:ev.t,s:ev.s,e:ev.e,all:ev.all}));
   }
-  async function getEvents(){
-    const w0=start,w1=addD(start,len);
-    if(GC.cals&&GC.cals.length){
-      try{return{src:"Google Calendar",items:await googleRange(w0,w1)}}catch(e){}
+  const pcKey=()=>"rosterPlanEv:"+key(start)+":"+len;
+  const pcSave=(items,name)=>lsSet(pcKey(),JSON.stringify({at:Date.now(),src:name,items:items.map(e=>({t:e.t,s:e.s.getTime(),e:e.e.getTime(),a:e.all?1:0}))}));
+  const pcLoad=()=>{try{const o=JSON.parse(lsGet(pcKey())||"null");if(!o||!Array.isArray(o.items))return null;return{at:o.at,src:o.src||"your calendar",items:o.items.map(x=>({t:x.t,s:new Date(x.s),e:new Date(x.e),all:!!x.a}))}}catch(e){return null}};
+  async function outlookRange(w0,w1){
+    const out=[],l=await msApi("/me/calendars?$select=id,name&$top=50");
+    for(const c of (l.value||[])){
+      if(c.name===WORK_NAME)continue;
+      const r=await msApi("/me/calendars/"+encodeURIComponent(c.id)+"/calendarView?"+new URLSearchParams({startDateTime:w0.toISOString(),endDateTime:w1.toISOString(),"$select":"subject,start,end,isAllDay,isCancelled,categories,responseStatus","$top":"250"}));
+      (r.value||[]).forEach(it=>{
+        if(it.isCancelled)return;
+        if((it.categories||[]).includes(MS.cat))return;
+        if(it.responseStatus&&it.responseStatus.response==="declined")return;
+        const all=!!it.isAllDay,dp=x=>String(x.dateTime).slice(0,10),tp=x=>new Date(String(x.dateTime).replace(/\.\d+$/,"")+"Z");
+        out.push({t:it.subject||"(busy)",s:all?toDate(dp(it.start)):tp(it.start),e:all?toDate(dp(it.end)):tp(it.end),all});
+      });
     }
-    if(calEvents.length)return{src:"your loaded calendar file",items:calEvents.flatMap(ev=>expand(ev,w0,w1))};
-    return{src:"",items:[]};
+    return out;
+  }
+  async function getEvents(){
+    const w0=start,w1=addD(start,len),srcs=[],items=[];let failed="";
+    if(!(GC.cals&&GC.cals.length)&&lsGet("rosterGcOn")){try{await gcQuiet()}catch(e){}}
+    if(GC.cals&&GC.cals.length){try{items.push(...await googleRange(w0,w1));srcs.push("Google Calendar")}catch(e){failed="Google Calendar"}}
+    else if(lsGet("rosterGcOn"))failed="Google Calendar";
+    if(MS.rt){try{items.push(...await outlookRange(w0,w1));srcs.push("Outlook")}catch(e){failed=failed||"Outlook"}}
+    if(srcs.length&&!failed){const name=srcs.join(" and ");pcSave(items,name);return{src:name,items}}
+    if(srcs.length)return{src:srcs.join(" and "),items,failed};
+    const sv=pcLoad();
+    if(sv)return{src:sv.src,items:sv.items,saved:sv.at,failed};
+    if(calEvents.length)return{src:"your loaded calendar file",items:calEvents.flatMap(ev=>expand(ev,w0,w1)),failed};
+    return{src:"",items:[],failed};
   }
   const evOn=d=>{const a=new Date(d.getFullYear(),d.getMonth(),d.getDate()),b=addD(a,1);return events.filter(e=>e.s<b&&(e.e>a||(e.e.getTime()===e.s.getTime()&&e.s>=a))).sort((x,y)=>(x.all===y.all?x.s-y.s:x.all?-1:1))};
   const evLabel=e=>(e.all?"":t12(e.s).replace(":00","").toLowerCase().replace(" ","")+" ")+e.t;
@@ -4311,12 +4052,18 @@ $("hubTimes").addEventListener("click",e=>{e.preventDefault();go("roster");const
   async function refresh(){
     const my=++token;
     $("plSrc").textContent="Reading your calendar…";
-    const r=await getEvents();
+    let r;try{r=await getEvents()}catch(e){r={src:"",items:[],failed:"calendar"}}
     if(my!==token)return;
     events=r.items;src=r.src;
-    const s=$("plSrc");s.replaceChildren();
-    if(src)s.append(document.createTextNode("Showing events from "+src+"."));
-    else{s.append(document.createTextNode("No calendar connected. "));const a=el("a","","Connect Google or load a calendar file"),n=document.createTextNode(" to see your events here.");a.href="#calendar";s.append(a,n)}
+    const when=r.saved?new Date(r.saved).toLocaleDateString(undefined,{day:"numeric",month:"short"}):"";
+    let msg;
+    if(r.saved)msg="Couldn’t reach your calendar just now. Showing events saved on "+when+".";
+    else if(src&&r.failed)msg="Showing events from "+src+". "+r.failed+" needs a quick refresh.";
+    else if(src)msg="Showing events from "+src+".";
+    else if(r.failed)msg=r.failed+" needs a quick refresh to show your events here.";
+    else msg="No calendar connected yet.";
+    $("plSrc").textContent=msg;
+    if(window.calBarAll)calBarAll();
     render();
   }
   function setStart(d,n){start=d;if(n)len=n;showAll=false;render();refresh()}
@@ -4411,7 +4158,94 @@ $("clearRoster").addEventListener("click",()=>{clearRoster();$("ocrPreview").get
 showResume();
 
 /* Quick actions show what they did on the button itself. */
-[["dl","Preparing spreadsheet…","Spreadsheet saved"],["bkSave","Preparing backup…","Backup downloaded"],["icsGo","Preparing file…","Calendar file ready"],["icsAdd","Preparing file…","Calendar file ready"],["addShift","Saving…","Day saved"],["rpCopy","Copying…","Details copied"],["hrCopy","Copying…","Link copied"]].forEach(([id,w,d])=>{const b=$(id);if(b)b.addEventListener("click",()=>flashBtn(id,w,d))});
+[["dl","Preparing spreadsheet…","Spreadsheet saved"],["icsGo","Preparing file…","Calendar file ready"],["icsAdd","Preparing file…","Calendar file ready"],["addShift","Saving…","Day saved"],["rpCopy","Copying…","Details copied"],["hrCopy","Copying…","Link copied"]].forEach(([id,w,d])=>{const b=$(id);if(b)b.addEventListener("click",()=>flashBtn(id,w,d))});
+/* ---- Calendar memory (1.9.0): keep the last events, reconnect Google quietly, keep every Connect / Refresh button in step ---- */
+function calBtns(){
+  const work=window.calBtnsWork!==undefined?window.calBtnsWork:false;let g=false,m=false;
+  try{g=GC.cals.length>0||!!lsGet("rosterGcOn");m=!!(MS.rt||(MS.cals&&MS.cals.length))}catch(e){}
+  const setL=(b,t)=>{if(b.textContent!==t){b.textContent=t;b._o=undefined}};
+  $("dl").hidden=!work;$("icsAdd").hidden=!work;
+  $("gcAdd").hidden=!(work&&g);$("msAdd").hidden=!(work&&m);$("calConnect").hidden=!(work&&!g&&!m);
+  setL($("gcAdd"),"📅 Update my Google Calendar");setL($("msAdd"),"📅 Update my Outlook calendar");
+}
+$("calConnect").addEventListener("click",()=>go("calendar"));
+async function gcQuiet(){ // ask Google for a fresh pass without showing anything; it simply says no if it can't
+  if(GC.cals.length||GC.quiet)return GC.cals.length>0;
+  const id=($("gcClient").value||"").trim();
+  if(!id||!lsGet("rosterGcOn")||location.protocol==="file:")return false;
+  GC.quiet=1;let tm;
+  try{
+    await loadGIS();
+    const tok=await new Promise((res,rej)=>{
+      GC.client=google.accounts.oauth2.initTokenClient({client_id:id,scope:GSCOPE,prompt:"none",callback:r=>r&&r.error?rej(new Error(r.error)):res(r),error_callback:e=>rej(new Error((e&&e.type)||"blocked"))});
+      tm=setTimeout(()=>rej(new Error("timeout")),9000);
+      GC.client.requestAccessToken({prompt:"none"});
+    });
+    GC.token=tok.access_token;GC.exp=Date.now()+(tok.expires_in-60)*1000;
+    await gcAfterConnect(true);return true;
+  }catch(e){GC.client=null;return false}
+  finally{clearTimeout(tm);GC.quiet=0}
+}
+const CALBARS=[];
+const calOn=()=>{try{return GC.cals.length>0||!!(MS.cals&&MS.cals.length)}catch(e){return false}};
+function calBarOne(o){
+  const b=o.b;b.replaceChildren();
+  if(calOn()){b.hidden=true;return}
+  b.hidden=false;
+  const saved=!!lsGet("rosterGcOn")&&!!($("gcClient").value||"").trim();
+  const p=document.createElement("p");p.className="hint";p.style.margin="10px 0 6px";
+  if(saved){
+    p.textContent="Your Google Calendar needs a quick refresh.";
+    const btn=document.createElement("button");btn.type="button";btn.className="sec";btn.textContent="Refresh calendar";
+    btn.addEventListener("click",async()=>{
+      btnState(btn,"work","Connecting to Google…");
+      try{await gcConnect()}catch(e){}
+      const ok=GC.cals.length>0;btnState(btn,ok?"ok":"bad",ok?"Connected":"Didn’t work. Tap to retry");
+      if(ok){calBarAll();calBtns();if(o.after)o.after()}
+    });
+    b.append(p,btn);
+  }else{
+    p.textContent="Connect a calendar to check for clashes.";
+    const a=document.createElement("button");a.type="button";a.className="sec";a.textContent="Connect your calendar";a.addEventListener("click",()=>go("calendar"));
+    b.append(p,a);
+  }
+}
+function calBarReg(id,after){const b=$(id);if(!b)return;const o={b,after};CALBARS.push(o);calBarOne(o)}
+function calBarAll(){CALBARS.forEach(calBarOne)}
+(function(){
+  // 1. clash checks work straight away from the events saved last time
+  try{
+    const c=JSON.parse(lsGet("rosterCalCache")||"null");
+    if(c&&Array.isArray(c.items)&&!calEvents.length&&!GC.cals.length){
+      calEvents=c.items.map(x=>({t:x.t,s:new Date(x.s),e:new Date(x.e),all:!!x.a,ex:[]}));
+      $("calst").textContent="Using calendar events saved on "+new Date(c.at).toLocaleDateString(undefined,{day:"numeric",month:"short"})+". They refresh when Google reconnects.";
+      if(days.length){swapCalc();scanClashes(true)}
+    }
+  }catch(e){}
+  // 2. Roster, Swap and Planner each show the right Connect / Refresh button
+  calBarReg("swCalBar");calBarReg("plCalBar",()=>{if(window.plannerOpen)plannerOpen()});
+  calBtns();
+  // 3. reconnect Google quietly: on opening, and again on the first tap if the phone wanted one
+  const after=()=>{calBarAll();calBtns()};
+  if(lsGet("rosterGcOn")){
+    setTimeout(()=>gcQuiet().then(after),600);
+    const once=()=>{removeEventListener("pointerdown",once,true);if(!GC.cals.length)gcQuiet().then(after)};
+    addEventListener("pointerdown",once,true);
+  }
+})();
+/* ---- Reading progress shows on the button itself, not in a small caption (1.9.0) ---- */
+(function(){
+  const st=$("ocrStatus"),fb=$("fileBtn"),bg=$("bxGo");if(!st||!fb)return;
+  const IDLE=fb.textContent,BIDLE=bg?bg.textContent:"";
+  function mirror(){
+    const t=(st.textContent||"").trim(),busy=/…/.test(t);
+    fb.classList.toggle("busy",busy);fb.textContent=busy?"⏳ "+t:IDLE;
+    if(fb.parentNode&&busy)fb.setAttribute("aria-busy","true");else fb.removeAttribute("aria-busy");
+    st.hidden=busy;
+    if(bg&&!$("bx").hidden){if(busy){bg.textContent="⏳ "+t;bg.disabled=true}else if(bg.textContent!==BIDLE&&/^⏳/.test(bg.textContent)){bg.textContent=BIDLE}}
+  }
+  new MutationObserver(mirror).observe(st,{childList:true,characterData:true,subtree:true});mirror();
+})();
 window.__rhReady=1;
 </script>
 </body>
