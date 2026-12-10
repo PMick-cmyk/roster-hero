@@ -705,6 +705,8 @@ button.bad{background:#c43d4b!important;color:#fff!important;border-color:#c43d4
       <button type="button" id="xAdd" class="sec">+ Add</button>
     </div>
     <p class="hint" id="xMsg" role="status"></p>
+    <div class="set" style="margin-top:12px"><label for="x_fte">Part time? Enter your FTE (optional)</label><input id="x_fte" type="number" inputmode="decimal" step="0.01" min="0" max="1" placeholder="e.g. 0.84"></div>
+    <p class="hint" id="x_fteNote" style="margin-top:4px">Your share of a full-time job: 1 is full time, 0.8 is four days in five. It is on your contract. Leave blank if full time.</p>
     <details id="xRates" style="margin-top:12px"><summary>Rates used (only change these if your payslip is different)</summary>
     <p class="hint">Pre-filled from the Award and 2022 agreement. Most people leave these.</p>
     <div class="set">
@@ -827,7 +829,7 @@ button.bad{background:#c43d4b!important;color:#fff!important;border-color:#c43d4
 </section>
 <section class="view" id="page-calendar" aria-label="Calendar">
 <p class="backlink"><a href="#settings">&lsaquo; Setup</a></p>
-<header class="pagehead"><h2>Calendar</h2><p>Put your shifts in your phone calendar.</p></header>
+<header class="pagehead"><h2>Calendar</h2><p>Put your shifts in your phone calendar. Use a personal account (your own Gmail, Outlook or Apple ID), not your work email.</p></header>
 <div class="card lockbanner"><h2>Adding shifts to your calendar is part of Pro</h2><p class="hint">Upgrade to add shifts to Google, Apple or Outlook. You can still download a spreadsheet.</p><div class="stack" style="margin-top:12px"><a class="nextlink" href="#plan">See plans &rarr;</a></div></div>
 <div class="card" id="alarmCard">
   <h2>Reminders</h2>
@@ -1139,13 +1141,17 @@ button.bad{background:#c43d4b!important;color:#fff!important;border-color:#c43d4
 
     <div class="wzs wzonly" data-wz="1">
       <p class="hint" style="margin-top:0">Do this first, so Roster Hero can warn you about clashes with your other plans the moment your roster is read. You can skip it and do it later in Setup.</p>
-      <div class="stack"><button type="button" id="wzGcal">📅 Google Calendar</button><button type="button" id="wzMs" class="sec">📅 Outlook</button><button type="button" id="wzApple" class="sec">📅 Apple Calendar</button></div>
+      <div class="stack" style="margin-top:14px"><button type="button" id="wzGcal">📅 Google Calendar</button><button type="button" id="wzMs" class="sec">📅 Outlook</button><button type="button" id="wzApple" class="sec">📅 Apple Calendar</button></div>
+      <p class="hint" style="margin:10px 0 0"><strong>Use a personal account</strong> (your own Gmail, Outlook or Apple ID), not your work email.</p>
       <p class="hint" id="wzCalMsg" role="status"></p>
     </div>
     <div class="wzs" data-wz="2">
     <label for="su_pp" class="fieldlabel">Your pay point</label>
     <select id="su_pp"></select>
     <p class="hint">Not sure? It’s on your payslip.</p>
+    <label for="su_fte" class="fieldlabel">Part time? Your FTE (optional)</label>
+    <input id="su_fte" type="number" inputmode="decimal" step="0.01" min="0" max="1" placeholder="e.g. 0.84">
+    <p class="hint">1 is full time, 0.8 is four days in five. It is on your contract.</p>
     </div>
     <div class="wzs" data-wz="3">
 
@@ -1522,11 +1528,16 @@ function calc(arr){
     rows.push({sh,paid,amt,tag:Object.keys(tag)});
   });
   const X=extrasCalc(arr,d0,H,base,fn);fn.forEach((g,i)=>{fn[i]+=X.fn[i]});
+  const top=[0,0,0,0],fte=num("x_fte",0),minH=fte>0&&fte<=1?Math.round(fte*76*100)/100:0;
+  if(minH>0&&base>0){
+    const cnt=[0,0,0,0];arr.forEach(x=>{const dd=Math.round((new Date(x.date.getFullYear(),x.date.getMonth(),x.date.getDate())-d0)/864e5),i=Math.floor(dd/14);if(i>=0&&i<4)cnt[i]++});
+    fn.forEach((g,i)=>{if(cnt[i]<14)return;const short=minH-(hf[i]+X.lv[i]);if(short>0.005){top[i]=short*base;fn[i]+=top[i];X.lines.push({label:"Contract minimum top-up, fortnight "+(i+1)+" ("+short.toFixed(1)+" h)",amt:top[i]})}});
+  }
   const per=[];let G=0,S=0,T=0,O=0,N=0;
   fn.forEach((g,i)=>{
     if(g<=0)return;
     const smart=Math.min(smartIn,g),taxable=g-smart,tax=taxFn(taxable),net=taxable-tax-other;
-    G+=g;S+=smart;T+=tax;O+=other;N+=net;per.push({i,g,smart,tax,net,other,h:hf[i]});
+    G+=g;S+=smart;T+=tax;O+=other;N+=net;per.push({i,g,smart,tax,net,other,h:hf[i],top:top[i],minH});
   });
   return{per,rows,G,S,T,O,N,X};
 }
@@ -1540,6 +1551,7 @@ function pay(){
     const h=document.createElement("div");h.style.cssText="font-weight:600;margin-top:12px";h.textContent="Fortnight "+lbl(p.i);$("fn").appendChild(h);
     addRow($("fn"),"Gross pay ("+p.h.toFixed(1)+" paid hours)",money(p.g));
     if(R.X.fn[p.i])addRow($("fn"),"Includes overtime, on-call, allowances and leave",money(R.X.fn[p.i]));
+    if(p.top>0)addRow($("fn"),"Includes contract minimum ("+p.minH+" h) top-up",money(p.top));
     sacRows(p);
     addRow($("fn"),"Tax (estimated)","− "+money(p.tax));
     postRows(p);
@@ -3138,7 +3150,7 @@ $("icsGo").addEventListener("click",()=>{
 
 /* ---------- Outlook and Microsoft 365 (Microsoft Graph) ---------- */
 /* Needs an app registration in Microsoft Entra ID: platform "Single-page application", redirect URI = this page's address, delegated permission Calendars.ReadWrite. Paste its Application (client) ID into clientId. */
-const MS={clientId:"",authority:"https://login.microsoftonline.com/common",scope:"Calendars.ReadWrite offline_access",at:null,exp:0,rt:null,cals:[],cat:"Roster Hero"};
+const MS={clientId:"d572c112-2f4f-4a06-a5dc-90b772391237",authority:"https://login.microsoftonline.com/common",scope:"Calendars.ReadWrite offline_access",at:null,exp:0,rt:null,cals:[],cat:"Roster Hero"};
 const msMsg=t=>{$("msStatus").textContent=t};
 const b64enc=a=>btoa(String.fromCharCode.apply(null,new Uint8Array(a))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 const msRedirect=()=>location.origin+location.pathname;
@@ -3299,12 +3311,12 @@ function suRow(it){
     '<div class="su_nw" hidden><label class="fieldlabel">What do you call it?</label><input class="su_n" type="text" maxlength="30" placeholder="e.g. Gym"></div>'+
     '<label class="fieldlabel">Amount ($)</label><input class="su_a" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.00">'+
     '<label class="fieldlabel">How often</label><select class="su_p"><option value="f">Each fortnight</option><option value="w">Each week</option><option value="m">Each month</option></select>'+
-    '<label class="fieldlabel">On your payslip, is it taken out before or after tax?</label><select class="su_x"><option value="pre">Before tax</option><option value="post">After tax</option><option value="unsure">I’m not sure</option></select>'+
+    '<label class="fieldlabel">On your payslip, is it taken out before or after tax?</label><select class="su_x"><option value="">Choose…</option><option value="pre">Before tax</option><option value="post">After tax</option><option value="unsure">I’m not sure</option></select>'+
     '<p class="hint su_hint" hidden>No problem. We’ll treat it as after tax, which keeps your estimate on the cautious side. Your payslip will show which it is.</p>'+
     '<button type="button" class="sec su_rm" style="margin-top:10px">Remove this one</button>';
   const sel=c=>d.querySelector(c),sync=()=>{sel(".su_nw").hidden=sel(".su_t").value!=="other";sel(".su_hint").hidden=sel(".su_x").value!=="unsure"};
   sel(".su_t").value=SAC_OPTS[it.type]?it.type:"other";sel(".su_n").value=it.name||"";sel(".su_a").value=it.raw||it.amt||"";sel(".su_p").value=it.per||"f";
-  sel(".su_x").value=it.u?"unsure":(it.tax||SAC_START[it.type]||"unsure");
+  sel(".su_x").value=it.u?"unsure":(it.tax||"");
   sel(".su_t").addEventListener("change",()=>{sync()});sel(".su_x").addEventListener("change",sync);sync();
   sel(".su_rm").addEventListener("click",()=>{d.remove();suCheck()});
   return d;
@@ -3314,7 +3326,7 @@ function suRender(L){const b=$("suList");b.replaceChildren();L.forEach(it=>b.app
 function suRead(){
   return [...$("suList").children].map(d=>{
     const q=c=>d.querySelector(c),per=q(".su_p").value,raw=Math.max(0,r2(parseFloat(q(".su_a").value)||0)),x=q(".su_x").value,type=q(".su_t").value;
-    return{type,name:type==="other"?q(".su_n").value.trim():"",raw,per,amt:r2(raw*(PER_F[per]||1)),tax:x==="pre"?"pre":"post",u:x==="unsure"?1:0};
+    return{type,name:type==="other"?q(".su_n").value.trim():"",raw,per,amt:r2(raw*(PER_F[per]||1)),tax:x==="pre"?"pre":"post",u:(x==="unsure"||x==="")?1:0};
   }).filter(x=>x.amt>0);
 }
 function suQuick(type){const b=$("suList"),first=b.children.length===1&&!(parseFloat(b.querySelector(".su_a").value)>0);const r=suRow({type,amt:0});if(first)b.replaceChildren();b.appendChild(r);suCheck();$("su_yes").checked=true;$("su_no").checked=false;syncSac();r.querySelector(".su_a").focus()}
@@ -3331,7 +3343,7 @@ function otPay(k,h,base,H){
   return base*(m1*Math.min(h,first)+m2*Math.max(0,h-first));
 }
 function extrasCalc(arr,d0,H,base,fn){
-  const out={fn:[0,0,0,0],lines:[],skipped:0},last=arr[arr.length-1].date;
+  const out={fn:[0,0,0,0],lv:[0,0,0,0],lines:[],skipped:0},last=arr[arr.length-1].date;
   const idx=k=>{const dd=Math.round((toDate(k)-d0)/864e5);return(dd<0||toDate(k)>last)?-1:Math.min(3,Math.floor(dd/14))};
   const add=(i,label,amt)=>{out.fn[i]+=amt;out.lines.push({label,amt})};
   xList().forEach(x=>{
@@ -3354,7 +3366,7 @@ function extrasCalc(arr,d0,H,base,fn){
   if(alH>0)arr.forEach(d=>{
     if(d.code!=="A")return;
     const k=key(d.date),i=idx(k);if(i<0)return;
-    add(i,"Annual leave "+fdate(d.date)+" ("+alH+" h)",alH*base);
+    out.lv[i]+=alH;add(i,"Annual leave "+fdate(d.date)+" ("+alH+" h)",alH*base);
     if(load>0)add(i,"Leave loading "+fdate(d.date),alH*base*load);
   });
   return out;
@@ -3866,6 +3878,7 @@ function wzGo(n){
   nx.hidden=WZ.n===WZ.total;
   nx.textContent=WZ.n===1?((GC.cals.length||(MS.cals&&MS.cals.length)||WZ.apple)?"Next":"Skip for now"):"Next";
   if(WZ.n===1)wzCalMsg();
+  if(WZ.n===2&&$("su_fte"))$("su_fte").value=$("x_fte").value;
   $("setup").querySelector(".sheet").scrollTop=0;
 }
 function wzCalMsg(){
@@ -3876,6 +3889,9 @@ function wzCalMsg(){
 }
 $("wzNext").addEventListener("click",()=>{if(WZ.n===3)suApply();wzGo(WZ.n+1)});
 $("wzBack").addEventListener("click",()=>{if(WZ.n===WZ.total){suApply();closeSetup();return}wzGo(WZ.n-1)});
+const fteNote=()=>{const v=parseFloat($("x_fte").value),n=$("x_fteNote");n.textContent=v>0&&v<=1?"That is "+(Math.round(v*7600)/100)+" hours a fortnight. If you work fewer, the estimate adds the difference at your base rate.":"Your share of a full-time job: 1 is full time, 0.8 is four days in five. It is on your contract. Leave blank if full time."};
+$("x_fte").addEventListener("input",()=>{fteNote();const w=$("su_fte");if(w&&w.value!==$("x_fte").value)w.value=$("x_fte").value});fteNote();
+$("su_fte").addEventListener("input",()=>{$("x_fte").value=$("su_fte").value;$("x_fte").dispatchEvent(new Event("input",{bubbles:true}))});
 $("wzMs").addEventListener("click",async()=>{$("wzCalMsg").textContent="Opening Outlook…";try{await msConnect()}catch(e){}wzCalMsg();if(!(MS.cals&&MS.cals.length)){const t=$("msStatus")&&$("msStatus").textContent;if(t)$("wzCalMsg").textContent=t}});
 $("wzApple").addEventListener("click",()=>{WZ.apple=true;$("wzCalMsg").textContent="✓ Apple Calendar: once your roster is read, tap “Apple Calendar” and it adds your shifts. Nothing to sign in to.";$("wzNext").textContent="Next"});
 $("wzGcal").addEventListener("click",async()=>{$("wzCalMsg").textContent="Opening Google…";try{await gcConnect()}catch(e){}wzCalMsg();if(!GC.cals.length)$("wzCalMsg").textContent=$("gcStatus").textContent});
