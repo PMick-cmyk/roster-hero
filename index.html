@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#bfe8ff">
+<meta name="color-scheme" content="light only">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Roster Hero">
@@ -20,7 +21,7 @@
   --ui:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --display:"Newsreader","Iowan Old Style","Palatino Linotype",Georgia,serif;
   box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1b1e;--card:#162428;--text:#e7efee;--mute:#9db3b3;--line:#2a3d41;--line-s:#213236;--accent:#4fc3b6;--accent-t:#06211f;--accent-h:#6bd1c5;--brass:#e2b25a;--brass-bg:#2a2314;--e:#e0a43a;--l:#7aa5e8;--n:#a898e6;--off:#223236;--bad:#ff8a80;--focus:#8ab8ff}}
+@media not all{:root:not([data-theme="light"]){--bg:#0f1b1e;--card:#162428;--text:#e7efee;--mute:#9db3b3;--line:#2a3d41;--line-s:#213236;--accent:#4fc3b6;--accent-t:#06211f;--accent-h:#6bd1c5;--brass:#e2b25a;--brass-bg:#2a2314;--e:#e0a43a;--l:#7aa5e8;--n:#a898e6;--off:#223236;--bad:#ff8a80;--focus:#8ab8ff}}
 :root[data-theme="dark"]{--bg:#0f1b1e;--card:#162428;--text:#e7efee;--mute:#9db3b3;--line:#2a3d41;--line-s:#213236;--accent:#4fc3b6;--accent-t:#06211f;--accent-h:#6bd1c5;--brass:#e2b25a;--brass-bg:#2a2314;--e:#e0a43a;--l:#7aa5e8;--n:#a898e6;--off:#223236;--bad:#ff8a80;--focus:#8ab8ff}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -180,7 +181,7 @@ ul.steps2 li{margin:6px 0}
   --ui:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
   --display:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171e5c;--card:#222b78;--text:#eef0ff;--mute:#b4bbf0;--line:#3a4496;--line-s:#2b3480;--accent:#a3acff;--accent-t:#171e5c;--accent-h:#c0c6ff;--grad:linear-gradient(90deg,#8d97ff,#f27ab9);--sky1:#1b2268;--sky2:#171e5c;--sky3:#0f1445;--shadow:0 10px 30px rgba(0,0,0,.35);--brass:#ffd980;--brass-bg:#3a3414;--bad:#ff8c95;--focus:#9ec1ff;--good:#7fe0ae;--good-bg:#12392b}}
+@media not all{:root:not([data-theme="light"]){--bg:#171e5c;--card:#222b78;--text:#eef0ff;--mute:#b4bbf0;--line:#3a4496;--line-s:#2b3480;--accent:#a3acff;--accent-t:#171e5c;--accent-h:#c0c6ff;--grad:linear-gradient(90deg,#8d97ff,#f27ab9);--sky1:#1b2268;--sky2:#171e5c;--sky3:#0f1445;--shadow:0 10px 30px rgba(0,0,0,.35);--brass:#ffd980;--brass-bg:#3a3414;--bad:#ff8c95;--focus:#9ec1ff;--good:#7fe0ae;--good-bg:#12392b}}
 :root[data-theme="dark"]{--bg:#171e5c;--card:#222b78;--text:#eef0ff;--mute:#b4bbf0;--line:#3a4496;--line-s:#2b3480;--accent:#a3acff;--accent-t:#171e5c;--accent-h:#c0c6ff;--grad:linear-gradient(90deg,#8d97ff,#f27ab9);--sky1:#1b2268;--sky2:#171e5c;--sky3:#0f1445;--shadow:0 10px 30px rgba(0,0,0,.35);--brass:#ffd980;--brass-bg:#3a3414;--bad:#ff8c95;--focus:#9ec1ff;--good:#7fe0ae;--good-bg:#12392b}
 html,body{overflow-x:clip}
 body{font-family:var(--ui);background:var(--bg);background:linear-gradient(180deg,var(--sky1) 0,var(--sky2) 45%,var(--sky3) 100%) fixed}
@@ -413,7 +414,8 @@ select.ph{font-weight:700;color:#1b1750}
 #welcome .wlopts button small{font-weight:600;opacity:.85;margin-left:4px}
 #welcome .wllinks{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:2px}
 #welcome .wllinks a{color:#14286b;font:700 .95rem var(--ui);text-decoration:underline;text-underline-offset:3px;padding:6px 2px}
-#welcome[data-done="1"] #wlWiz,#welcome[data-done="1"] #wlSkip{display:none}
+#welcome[data-done="1"] #wlSkip{display:none}
+#welcome[data-wiz="1"] #wlWiz{display:none}
 #welcome:not([data-done="1"]) #wlEnter{display:none}
 
 .tph{width:min(150px,38vw);aspect-ratio:3/5;border:6px solid #2b2560;border-radius:26px;background:#fff;position:relative;overflow:hidden;box-shadow:0 18px 40px rgba(43,37,96,.28);animation:tvfloat 4s ease-in-out infinite}
@@ -451,22 +453,15 @@ button:not(.codebtn):not(.linkbtn):not(.sec):hover,label.btn:not(.sec):hover{bac
 .rvprog i.on,.wzprog i.on,.tvprog i.on{background:var(--blue)}
 .planchip.pro{background:var(--blue)}
 :root[data-theme="dark"] .brand h1,:root[data-theme="dark"] .pagehead h2,:root[data-theme="dark"] .big,:root[data-theme="dark"] .tvpay{color:#b7bfff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand h1,:root:not([data-theme="light"]) .pagehead h2,:root:not([data-theme="light"]) .big{color:#b7bfff}}
+@media not all{:root:not([data-theme="light"]) .brand h1,:root:not([data-theme="light"]) .pagehead h2,:root:not([data-theme="light"]) .big{color:#b7bfff}}
 .betatag{display:inline-block;vertical-align:middle;font:800 .62rem var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--blue);background:#e7eaff;border-radius:99px;padding:2px 7px;margin-left:4px}
 :root[data-theme="dark"] .betatag{background:#2b3480;color:#c0c6ff}
-#bx{position:fixed;inset:0;z-index:58;background:linear-gradient(180deg,#e9f2ff,#f6f2ff);display:flex;flex-direction:column;max-width:560px;margin:0 auto;padding:14px 14px calc(14px + env(safe-area-inset-bottom))}
-#bx[hidden]{display:none}
-#bx .bxhead{display:flex;justify-content:space-between;align-items:center;font-size:1.15rem}
-#bx .bxtip{margin:6px 0 10px;color:var(--mute)}
-#bx .bxwrap{flex:1;min-height:0;overflow:auto;border-radius:14px;background:#fff;box-shadow:var(--shadow);touch-action:none}
-#bx canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
-#bx .bxctl{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;margin-top:10px}
-#bx .bxctl label{font-size:.78rem;font-weight:700;display:block;margin-bottom:3px}
-#bx .bxctl input,#bx .bxctl select{width:100%;min-width:0}
-#bx .bxfoot{display:flex;gap:10px;margin-top:10px}#bx .bxfoot button{flex:1}
-#bx .bxx{all:unset;cursor:pointer;padding:6px 10px}
 #wc{position:fixed;inset:0;z-index:80;background:rgba(20,24,70,.5);display:flex;align-items:center;justify-content:center;padding:18px}
 #wc[hidden]{display:none}
+#wzDone{position:fixed;inset:0;z-index:90;background:rgba(20,24,70,.5);display:flex;align-items:center;justify-content:center;padding:18px}
+#wzDone[hidden]{display:none}
+#wzDone .wcbox{background:var(--card);border-radius:22px;padding:24px 20px;max-width:420px;width:100%;box-shadow:var(--shadow);display:grid;gap:12px;text-align:center}
+#wzDone .wcico{font-size:2.6rem}#wzDone h2{margin:0;font-size:1.6rem}#wzDone p{margin:0;font-size:1.05rem}
 #wc .wcbox{background:var(--card);border-radius:22px;padding:22px 20px;max-width:420px;width:100%;box-shadow:var(--shadow);display:grid;gap:10px;text-align:center}
 #wc .wcico{font-size:2.2rem}#wc h2{margin:0;font-size:1.3rem}#wc p{margin:0}
 #gcSync.busy,#msSync.busy,#gcSync.ok,#msSync.ok,#gcSync.bad,#msSync.bad{transition:background .2s}
@@ -500,6 +495,40 @@ button.bad{background:#c43d4b!important;color:#fff!important;border-color:#c43d4
 
 .tabbar{grid-template-columns:repeat(5,1fr)!important}.tabbar a{font-size:.68rem!important}
 #page-planner .pagehead h2{margin-top:0}
+
+/* ===== 1.10.0: clearer, larger text; the app is always light so nothing turns pale on a pale screen ===== */
+:root{color-scheme:light;--text:#14204d;--mute:#2f3a6e}
+body{font-size:17px}
+.hint{font-size:1rem;line-height:1.5}
+.warn{font-size:.95rem}
+.brand .sub{font-size:.95rem}
+.tabs a{font-size:1rem}
+.tabbar a{font-size:.74rem!important;letter-spacing:-.02em!important}
+.rvstep,.rvhint{font-size:1rem}
+.rvclash{font-size:1rem}
+.rvstep{color:var(--accent)}
+.codebtn small,.rvgrid .codebtn small{font-size:.78rem}
+@media(max-width:420px){.codebtn small{font-size:.72rem}}
+.step{font-size:.85rem}
+.chip{font-size:.85rem}
+.pl-sub,.pl-note{font-size:.95rem}
+.pl-save{font-size:.88rem}
+.planchip{font-size:.85rem}
+.plan .badge{font-size:.8rem}
+.betatag{font-size:.7rem}
+label{font-size:1rem}
+#status,#ocrStatus{font-size:1rem}
+summary{font-size:1.02rem}
+.stline{display:block;margin-top:4px;font-size:.95rem;font-weight:500;color:var(--mute)}
+.stline.bad{color:#a11a2a;font-weight:700}
+.strow{font-size:1.05rem;padding:6px 0;border-bottom:1px solid var(--line-s)}
+.strow strong{display:inline-block;min-width:2.2em}
+#stBox>summary{display:block}
+.bossrow{display:grid;grid-template-columns:32px 1fr;grid-template-areas:"c d" "c s";gap:0 10px;align-items:center;padding:12px 6px;border-bottom:1px solid var(--line-s);cursor:pointer}
+.bossrow input{grid-area:c;width:26px;height:26px;margin:0}
+.bossrow .bd{grid-area:d;font-weight:800;font-size:1.15rem}
+.bossrow .bc{grid-area:s;font-size:1.08rem}
+.bossrow.ok{opacity:.55}.bossrow.ok .bd,.bossrow.ok .bc{text-decoration:line-through}
 </style>
 </head>
 <body>
@@ -529,7 +558,6 @@ button.bad{background:#c43d4b!important;color:#fff!important;border-color:#c43d4
   <img id="ocrPreview" alt="Selected roster screenshot" style="display:none;max-width:100%;margin-top:10px;border-radius:10px">
   <button id="clearShot" class="sec" style="margin-top:10px" hidden>✕ Remove screenshot</button>
   <div id="ocrResults" style="margin-top:12px"></div>
-  <button id="bxOpen" class="sec" style="margin-top:10px" hidden>▭ Select the table myself</button>
   <button id="scanReport" class="sec" style="margin-top:10px" hidden>⚠ Scan wrong? Tell us</button>
   <button id="applyOCR" style="margin-top:10px" hidden>✓ Looks right — save roster</button>
   <details style="margin-top:12px"><summary>Type it in instead</summary>
@@ -548,11 +576,16 @@ button.bad{background:#c43d4b!important;color:#fff!important;border-color:#c43d4
   <div id="status" role="status"></div>
 </div>
 
-<details class="card" id="stBox"><summary><strong>My shift times</strong> (check these match your roster)</summary>
-  <p class="hint">Check these times match your ward. Pay and calendar use them. New codes get asked once.</p>
-  <div id="stList"></div>
-  <div class="stack" style="margin-top:10px"><button type="button" id="stSaveBtn" disabled>Save times</button><button type="button" id="stAdd" class="sec">+ New shift code</button></div>
-  <p class="hint" id="stMsg" role="status"></p>
+<details class="card" id="stBox"><summary><strong>My shift times</strong><span class="stline" id="stLine"></span></summary>
+  <div id="stRead"></div>
+  <p class="hint">Pay and your calendar use these times. If they don’t match your ward, change them.</p>
+  <div class="stack" style="margin-top:10px"><button type="button" id="stEditBtn" class="sec">Change my shift times</button></div>
+  <div id="stEdit" hidden>
+    <p class="hint">Check these times match your ward. Pay and calendar use them. New codes get asked once.</p>
+    <div id="stList"></div>
+    <div class="stack" style="margin-top:10px"><button type="button" id="stSaveBtn" disabled>Save times</button><button type="button" id="stAdd" class="sec">+ New shift code</button></div>
+    <p class="hint" id="stMsg" role="status"></p>
+  </div>
 </details>
 
 <div class="card" id="chk" hidden>
@@ -732,17 +765,16 @@ button.bad{background:#c43d4b!important;color:#fff!important;border-color:#c43d4
 <p class="backlink"><a href="#settings">&lsaquo; Setup</a></p>
 <header class="pagehead"><h2>Calendar</h2><p>Put your shifts in your phone calendar. Use a personal account (your own Gmail, Outlook or Apple ID), not your work email.</p></header>
 <div class="card lockbanner"><h2>Adding shifts to your calendar is part of Pro</h2><p class="hint">Upgrade to add shifts to Google, Apple or Outlook. You can still download a spreadsheet.</p><div class="stack" style="margin-top:12px"><a class="nextlink" href="#plan">See plans &rarr;</a></div></div>
-<div class="card" id="alarmCard">
-  <h2>Reminders</h2>
+<details class="card" id="alarmCard"><summary><strong>Reminders and travel time</strong></summary>
   <div class="set"><label for="calAlarm">Remind me before each shift</label><select id="calAlarm" style="grid-column:2"><option value="">Calendar’s default</option><option value="30">30 minutes before</option><option value="60">1 hour before</option><option value="120">2 hours before</option></select></div>
   <div class="set"><label for="offNote">Add days off as all-day notes (RDO, leave)</label><input id="offNote" type="checkbox" checked style="grid-column:2"></div>
   <div class="set"><label for="buf">Travel time around shifts (minutes)</label><input id="buf" type="number" value="30"></div>
   <p class="hint">Reminders apply to Google, Outlook and the calendar file. Day-off notes show you as free. Travel time is kept free around a shift when checking clashes (0 = only events that overlap it).</p>
-</div>
+</details>
 <div class="card" id="gcal">
   <h2>Google Calendar</h2>
   <p class="hint">Connect once. The app only changes shifts it added itself, and your roster stays on this phone.</p>
-  <details id="gcSetup"><summary>One-time setup</summary>
+  <div id="gcIdWrap"><details id="gcSetup"><summary>One-time setup</summary>
     <ol class="steps">
       <li>In <strong>Google Cloud Console</strong>, create a project and turn on the <strong>Google Calendar API</strong>.</li>
       <li>Set up the <strong>OAuth consent screen</strong> as External and add your own Google account as a test user. In test mode, sign-in expires about every 7 days.</li>
@@ -753,20 +785,22 @@ button.bad{background:#c43d4b!important;color:#fff!important;border-color:#c43d4
   </details>
   <label for="gcClient" class="hint" style="display:block;margin-top:14px">Client ID</label>
   <input id="gcClient" type="text" placeholder="1234567890-abc.apps.googleusercontent.com" autocomplete="off" spellcheck="false">
+  </div>
   <div class="stack" style="margin-top:12px">
     <button id="gcConnect">Connect Google Calendar</button>
   </div>
   <div id="gcConn" hidden>
     <div class="set"><label for="gcTarget">Save my shifts to</label><select id="gcTarget" style="grid-column:2"></select></div>
-    <div class="stack" style="margin-top:12px"><button id="gcSync">Add shifts to this calendar</button></div>
+    <div class="stack" style="margin-top:12px"><button id="gcSync">Add shifts to this calendar</button><button id="wcMake" class="sec" hidden>Create a “Work roster” calendar</button></div>
+    <details style="margin-top:14px"><summary>More options</summary>
     <p class="fieldlabel" style="margin:14px 0 4px">Check clashes against</p>
     <div id="gcChecks" class="choices"></div>
     <div class="stack" style="margin-top:12px">
       <button id="gcRefresh" class="sec">Reload calendar events for clash checks</button>
-      <button id="wcMake" class="sec" hidden>Create a “Work roster” calendar</button>
       <button id="gcTidy" class="sec" hidden>Remove old roster events from other calendars</button>
       <button id="gcOut" class="sec">Disconnect</button>
     </div>
+    </details>
   </div>
   <p class="hint" id="gcStatus" role="status">Not connected.</p>
   <p class="hint">iPhone: if Google sign-in fails, open this page in Safari.</p>
@@ -778,10 +812,12 @@ button.bad{background:#c43d4b!important;color:#fff!important;border-color:#c43d4
   <div id="msConn" hidden>
     <div class="set"><label for="msTarget">Add my shifts to</label><select id="msTarget" style="grid-column:2"></select></div>
     <div class="stack" style="margin-top:12px"><button id="msSync">Add shifts to this calendar</button></div>
+    <details style="margin-top:14px"><summary>More options</summary>
     <div class="stack" style="margin-top:12px">
       <button id="msTidy" class="sec" hidden>Remove old roster events from other calendars</button>
       <button id="msOut" class="sec">Disconnect</button>
     </div>
+    </details>
   </div>
   <p class="hint" id="msStatus" role="status">Not connected.</p>
   <p class="hint">Work accounts may block this. Use the calendar file below instead.</p>
@@ -1031,6 +1067,12 @@ button.bad{background:#c43d4b!important;color:#fff!important;border-color:#c43d4
   <div id="plFlags"></div>
   <button type="button" id="plClear" class="sec" style="margin-top:10px">Clear this period</button>
 </div>
+<div class="card" id="plBoss" hidden>
+  <h2>Your list for BOSS</h2>
+  <p class="hint">Enter these in BOSS, then tick each one off here.</p>
+  <div id="plBossList"></div>
+  <button type="button" id="plBossCopy" class="sec" style="margin-top:10px">Copy this list</button>
+</div>
 <p class="next"><a class="nextlink" href="#roster">Back to roster &rarr;</a></p>
 </section>
 </main>
@@ -1084,9 +1126,9 @@ button.bad{background:#c43d4b!important;color:#fff!important;border-color:#c43d4
         <li>On your phone, open <strong>BOSS</strong> in <strong>desktop mode</strong> (in your browser menu, tick “Desktop site”) and go to your roster.</li>
         <li>Turn your phone on its side, so it is in <strong>landscape</strong>, and show the whole roster period with the dates and shift codes visible.</li>
         <li>Take the screenshot in landscape. <small>(Android: Power + Volume down. iPhone: Side button + Volume up.)</small></li>
-        <li>Come back here and choose it. It takes about a minute to read.</li>
+        <li>Tap <strong>Finish setup</strong> below, then choose the screenshot. It takes about a minute to read.</li>
       </ol>
-      <div class="stack"><button type="button" id="wzShot">📷 Choose my roster screenshot</button></div>
+      <div class="stack"><button type="button" id="wzShot">✓ Finish setup</button></div>
       <p class="hint">Afterwards, check your shift times match your roster (the app will show them to you).</p>
     </div>
 
@@ -1095,6 +1137,15 @@ button.bad{background:#c43d4b!important;color:#fff!important;border-color:#c43d4
       <button id="suSkip" class="sec">Skip for now</button>
     </div>
     <div class="wzbtns" id="wzBtns"><button type="button" class="sec" id="wzBack">&lsaquo; Back</button><button type="button" id="wzNext">Next</button></div>
+  </div>
+</div>
+<div id="wzDone" hidden role="dialog" aria-modal="true" aria-labelledby="wdT">
+  <div class="wcbox">
+    <div class="wcico" aria-hidden="true">🎉</div>
+    <h2 id="wdT">You’re all set!</h2>
+    <p>Roster Hero will remember your settings and is ready for next month’s roster.</p>
+    <button type="button" id="wdShot">📷 Choose my roster screenshot</button>
+    <button type="button" class="sec" id="wdGo">Open my roster</button>
   </div>
 </div>
 <div id="wc" hidden role="dialog" aria-modal="true" aria-labelledby="wcT">
@@ -1106,17 +1157,6 @@ button.bad{background:#c43d4b!important;color:#fff!important;border-color:#c43d4
     <button type="button" id="wcYes">Create it</button>
     <button type="button" class="sec" id="wcNo">Not now</button>
   </div>
-</div>
-<div id="bx" hidden role="dialog" aria-modal="true" aria-label="Show me the table">
-  <div class="bxhead"><strong>Show me the table</strong><button type="button" class="bxx" id="bxX" aria-label="Close">✕</button></div>
-  <p class="bxtip" id="bxTip">Drag a box around the shifts, from the first day to the last.</p>
-  <div class="bxwrap"><canvas id="bxCv"></canvas></div>
-  <div class="bxctl">
-    <div><label for="bxDays">Days in the box</label><input id="bxDays" type="number" min="7" max="62" value="28" inputmode="numeric"></div>
-    <div><label for="bxRows">Table rows</label><select id="bxRows"><option value="1">1</option><option value="2">2</option><option value="4">4</option></select></div>
-    <div><label for="bxStart">First day</label><input id="bxStart" type="date"></div>
-  </div>
-  <div class="bxfoot"><button type="button" class="sec" id="bxCancel">Cancel</button><button type="button" id="bxGo" disabled>Read this box</button></div>
 </div>
 <div id="rv" hidden role="dialog" aria-modal="true" aria-label="Check your roster">
   <div class="rvtop"><button type="button" class="linkbtn rvx" id="rvX" aria-label="Close">&times;</button><div class="rvprog" id="rvProg" aria-hidden="true"></div></div>
@@ -1182,7 +1222,7 @@ window.addEventListener("load",function(){setTimeout(function(){
 })();
 </script>
 <script>
-const APP_CONFIG={name:"Roster Hero",version:"1.9.0",preview:true,ratesUpdated:"19 November 2026",supportEmail:"pekinmichael@gmail.com",businessName:"Roster Hero",abn:"36 119 705 048"}; // setup_roster.py fills these in
+const APP_CONFIG={name:"Roster Hero",version:"1.10.0",preview:true,ratesUpdated:"19 November 2026",supportEmail:"pekinmichael@gmail.com",businessName:"Roster Hero",abn:"36 119 705 048"}; // setup_roster.py fills these in
 const SHIFTS={E:{name:"Early",s:"07:00",e:"15:30"},L:{name:"Late",s:"13:00",e:"21:30"},N:{name:"Night",s:"21:00",e:"07:30"},N2:{name:"Night",s:"21:00",e:"07:30"}};
 const ORDER=["E","L","N","N2","X","A"];
 const COL={E:["#ffc83d","#2a1c00"],L:["#8db4ff","#0b1d4d"],N:["#b79cff","#25104f"],N2:["#b79cff","#25104f"],X:["#e3e8f7","#3a4570"],A:["#7ee0c0","#08382b"]};
@@ -1230,7 +1270,17 @@ function defRow(c){
   r.querySelectorAll("input,select").forEach(e=>e.addEventListener("input",stDirty));
   return r;
 }
-function stRender(){const b=$("stList");if(!b)return;b.replaceChildren();userCodes().forEach(c=>b.appendChild(defRow(c)))}
+function stRender(){const b=$("stList");if(!b)return;b.replaceChildren();userCodes().forEach(c=>b.appendChild(defRow(c)));if(window.stRefresh)stRefresh()}
+function stRefresh(){
+  const rd=$("stRead"),ln=$("stLine");if(!rd||!ln)return;
+  const f=h=>{const[H,M]=h.split(":").map(Number);return(H%12||12)+(M?":"+p2(M):"")+(H>=12?"pm":"am")};
+  const codes=userCodes().filter(c=>SHIFTS[c]&&(c!=="N2"||SHIFTS.N2.s!==SHIFTS.N.s||SHIFTS.N2.e!==SHIFTS.N.e));
+  rd.replaceChildren();
+  codes.forEach(c=>{const r=document.createElement("div");r.className="strow";const b=document.createElement("strong");b.textContent=c;r.append(b,document.createTextNode(" "+SHIFTS[c].name+" · "+f(SHIFTS[c].s)+" to "+f(SHIFTS[c].e)));rd.appendChild(r)});
+  const missing=[...new Set((typeof days!=="undefined"?days:[]).map(x=>x.code).filter(c=>c&&!SHIFTS[c]&&c!=="X"&&c!=="A"))];
+  ln.textContent=missing.length?"Check shift times: no times set for "+missing.join(", "):codes.map(c=>c+" "+f(SHIFTS[c].s)+"–"+f(SHIFTS[c].e)).join(" · ");
+  ln.classList.toggle("bad",!!missing.length);
+}
 let stIsDirty=false;
 function stDirty(){stIsDirty=true;const m=$("stMsg"),b=$("stSaveBtn");if(m)m.textContent="You have changes that are not saved yet.";if(b)b.disabled=false}
 function stSave(){
@@ -1351,7 +1401,7 @@ function draw(){
   const cnt={};days.forEach(x=>cnt[x.code]=(cnt[x.code]||0)+1);
   const work=days.filter(x=>SHIFTS[x.code]).length;
   $("sum").textContent=n+" days read · "+work+" shifts ("+Object.keys(cnt).sort().map(k=>cnt[k]+" "+k).join(", ")+")"+(n!==28?" · Heads up: a roster period is normally 28 days.":"");
-  window.calBtnsWork=work>0;calBtns();
+  window.calBtnsWork=work>0;calBtns();if(window.stRefresh)stRefresh();
   pay();
   buildSwap();
   persist();
@@ -2563,7 +2613,7 @@ $("file").addEventListener("change",async e=>{
     let grid=null,rawText="";
     try{grid=await readRosterGrid(file,worker,T)}catch(err){console.warn("Table reader failed",err)}
     lastScan.diag=(grid&&grid.diag)||null;lastScan.path=grid&&grid.codes?"table":"text fallback";
-    bxLast=file;$("bxOpen").hidden=false;window.lastPeriodSpan=grid&&grid.period?Math.round((grid.period.end-grid.period.start)/864e5)+1:0;
+    window.lastPeriodSpan=grid&&grid.period?Math.round((grid.period.end-grid.period.start)/864e5)+1:0;
     if(grid&&grid.codes){ocrShot=grid.hdr!==undefined?{src:grid.src,band:grid.band,hdr:grid.hdr,rows:grid.rows||[grid.band]}:null;ocrDraft=draftFromGrid(grid);$("ocrStatus").textContent="Screenshot read. Please check the results carefully before saving."}
     else{
       ocrShot=null;
@@ -2573,7 +2623,7 @@ $("file").addEventListener("change",async e=>{
       const result=await worker.recognize(file);rawText=result.data.text;
       ocrDraft=parseOCRText(rawText);
       $("ocrStatus").textContent=ocrDraft.length?"Screenshot read. Please check the results carefully before saving.":"Couldn’t read a roster from that screenshot.";
-      if(!ocrDraft.length){bxOpen(file,"I couldn’t find the table on my own. Drag a box around the shifts, from the first day to the last.")}
+      if(!ocrDraft.length){$("ocrStatus").textContent="I couldn’t read a roster from that screenshot. Try again with the whole roster showing in landscape, with the dates and shift codes clear."}
     }
     lastScan.days=ocrDraft.length;
     showOCRRows();if(ocrDraft.length)rvOpen(0);
@@ -2582,60 +2632,11 @@ $("file").addEventListener("change",async e=>{
   finally{$("scanReport").hidden=false}
 });
 
-/* ---------- Select the table myself (when automatic reading can't find or fit it) ---------- */
-let bxFile=null,bxImg=null,bxBox=null,bxDrag=null;
-async function bxOpen(file,why){
-  bxFile=file;bxBox=null;$("bxGo").disabled=true;
-  $("bxTip").textContent=why||"Drag a box around the shifts, from the first day to the last.";
-  const sp=window.lastPeriodSpan;$("bxDays").value=sp&&sp>=7&&sp<=62?sp:28;$("bxRows").value=sp&&sp>14?(sp%4===0&&sp>=28?"2":"1"):"1";
-  const bm=await createImageBitmap(file).catch(()=>null);
-  if(!bm){$("bxTip").textContent="I couldn’t open that picture.";return}
-  bxImg=bm;const cv=$("bxCv");cv.width=bm.width;cv.height=bm.height;bxDraw();
-  $("bx").hidden=false;document.body.style.overflow="hidden";
-}
-function bxClose(){$("bx").hidden=true;if($("rv").hidden&&$("setup").hidden)document.body.style.overflow=""}
-function bxDraw(){
-  const cv=$("bxCv"),g=cv.getContext("2d");g.drawImage(bxImg,0,0);
-  if(bxBox){const b=bxBox,lw=Math.max(3,cv.width/260);g.fillStyle="rgba(57,73,216,.12)";g.fillRect(b.x,b.y,b.w,b.h);g.strokeStyle="#3949d8";g.lineWidth=lw;g.strokeRect(b.x,b.y,b.w,b.h);
-    const n=Math.max(1,+$("bxDays").value||28),r=+$("bxRows").value||1,pr=Math.max(1,Math.round(n/r));
-    g.strokeStyle="rgba(57,73,216,.55)";g.lineWidth=Math.max(1,lw/2);
-    for(let i=1;i<pr;i++){g.beginPath();g.moveTo(b.x+i*b.w/pr,b.y);g.lineTo(b.x+i*b.w/pr,b.y+b.h);g.stroke()}
-    for(let k=1;k<r;k++){g.beginPath();g.moveTo(b.x,b.y+k*b.h/r);g.lineTo(b.x+b.w,b.y+k*b.h/r);g.stroke()}}
-}
-function bxPt(e){const cv=$("bxCv"),r=cv.getBoundingClientRect();return{x:Math.max(0,Math.min(cv.width,(e.clientX-r.left)*cv.width/r.width)),y:Math.max(0,Math.min(cv.height,(e.clientY-r.top)*cv.height/r.height))}}
-$("bxCv").addEventListener("pointerdown",e=>{bxDrag=bxPt(e);$("bxCv").setPointerCapture(e.pointerId);bxBox={x:bxDrag.x,y:bxDrag.y,w:0,h:0};bxDraw()});
-$("bxCv").addEventListener("pointermove",e=>{if(!bxDrag)return;const p=bxPt(e);bxBox={x:Math.min(bxDrag.x,p.x),y:Math.min(bxDrag.y,p.y),w:Math.abs(p.x-bxDrag.x),h:Math.abs(p.y-bxDrag.y)};bxDraw()});
-$("bxCv").addEventListener("pointerup",()=>{bxDrag=null;$("bxGo").disabled=!(bxBox&&bxBox.w>40&&bxBox.h>20)});
-["bxDays","bxRows"].forEach(id=>$(id).addEventListener("input",()=>{if(bxImg)bxDraw()}));
-$("bxX").addEventListener("click",bxClose);$("bxCancel").addEventListener("click",bxClose);
-$("bxOpen").addEventListener("click",()=>{if(bxLast)bxOpen(bxLast)});
-let bxLast=null;
-$("bxGo").addEventListener("click",async()=>{
-  if(!bxFile||!bxBox)return;
-  const n=Math.max(7,Math.min(62,+$("bxDays").value||28)),r=+$("bxRows").value||1;
-  if(n%r){$("bxTip").textContent="The days don’t split evenly into "+r+" rows. Change the rows or the number of days.";return}
-  const sd=$("bxStart").value,start=sd?toDate(sd):null,box=Object.assign({},bxBox);
-  bxClose();
-  $("ocrResults").replaceChildren();$("applyOCR").hidden=true;ocrDraft=[];ocrWarn="";ocrShot=null;
-  $("ocrStatus").textContent="Reading the box you drew…";
-  try{
-    const worker=await getOCRWorker(),T=await loadTesseract();
-    const grid=await readRosterGrid(bxFile,worker,T,{box,rows:r,perRow:n/r,start});
-    lastScan&&(lastScan.path="box");
-    if(grid&&grid.codes){
-      ocrShot=grid.hdr!==undefined?{src:grid.src,band:grid.band,hdr:grid.hdr,rows:grid.rows||[grid.band]}:null;
-      ocrDraft=draftFromGrid(grid);$("ocrStatus").textContent="Read from your box. Please check the results carefully before saving.";
-      if(lastScan)lastScan.days=ocrDraft.length;
-      showOCRRows();if(ocrDraft.length)rvOpen(0);
-    }else{$("ocrStatus").textContent="I still couldn’t read the shifts in that box. Try a tighter box, or type the roster in.";}
-  }catch(err){$("ocrStatus").textContent="Could not read the box: "+(err.message||err)}
-  finally{$("scanReport").hidden=false}
-});
 $("clearShot").addEventListener("click",()=>{
   const p=$("ocrPreview");if(p.src&&p.src.startsWith("blob:"))URL.revokeObjectURL(p.src);forgetShot();
   p.removeAttribute("src");p.style.display="none";
   $("file").value="";$("ocrResults").replaceChildren();$("applyOCR").hidden=true;$("clearShot").hidden=true;$("scanReport").hidden=true;
-  ocrDraft=[];ocrWarn="";ocrShot=null;bxLast=null;$("bxOpen").hidden=true;$("ocrStatus").textContent="No screenshot selected.";rvBtn();
+  ocrDraft=[];ocrWarn="";ocrShot=null;$("ocrStatus").textContent="No screenshot selected.";rvBtn();
 });
 $("applyOCR").addEventListener("click",()=>{
   if(!ocrDraft.length)return;
@@ -2776,13 +2777,14 @@ $("dl").addEventListener("click",()=>{
 
 /* ---------- Google Calendar (direct) ---------- */
 const GC={token:null,exp:0,client:null,cals:[],tz:Intl.DateTimeFormat().resolvedOptions().timeZone};
-const GSCOPE="https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar.calendarlist.readonly";
-const GSCOPE_WORK=GSCOPE+" https://www.googleapis.com/auth/calendar.app.created"; // only needed once, to create the Work roster calendar
+const GSCOPE_WORK="https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar.calendarlist.readonly https://www.googleapis.com/auth/calendar.app.created";
+const GSCOPE=GSCOPE_WORK; // one permission screen covers everything, including the Work roster calendar
 const WORK_NAME="Work roster";
 const gcMsg=t=>{$("gcStatus").textContent=t};
 $("gcOrigin").textContent=location.origin&&location.origin!=="null"?location.origin:"(open this page from http://localhost or a web address first)";
 const DEFAULT_GCAL_CLIENT_ID="1033968979160-kcenvs53fievuvgo71q3lecjkp56j8ar.apps.googleusercontent.com"; // setup_roster.py fills this in for you
 try{$("gcClient").value=localStorage.getItem("gcalClientId")||DEFAULT_GCAL_CLIENT_ID;$("gcSetup").open=!$("gcClient").value}catch(e){}
+$("gcIdWrap").hidden=!!$("gcClient").value; // the owner's Google ID is built in, so people never see it
 function loadGIS(){return new Promise((res,rej)=>{
   if(window.google&&google.accounts&&google.accounts.oauth2)return res();
   const sc=document.createElement("script");sc.src="https://accounts.google.com/gsi/client";sc.async=true;
@@ -2804,7 +2806,7 @@ async function gcApi(path,opt){
 }
 async function gcConnect(){
   const id=$("gcClient").value.trim();
-  if(!id){gcMsg("Paste your Client ID first (see One-time setup).");$("gcSetup").open=true;return}
+  if(!id){gcMsg("Paste your Client ID first (see One-time setup).");$("gcIdWrap").hidden=false;$("gcSetup").open=true;return}
   if(location.protocol==="file:"){gcMsg("Google sign-in doesn’t work from a file. Open this page from http://localhost or a web address (see One-time setup).");$("gcSetup").open=true;return}
   try{
     localStorage.setItem("gcalClientId",id);
@@ -2822,7 +2824,7 @@ function wcAsk(kind,t){ // explains first, then returns true (go ahead) or false
   t=Object.assign({},WC_DEF,t||{});
   return new Promise(res=>{
     $("wcT").textContent=t.h;$("wcP1").innerHTML=t.p;$("wcYes").textContent=t.y;$("wcNo").textContent=t.n;
-    $("wcP2").textContent=kind==="google"&&!t.noExtra?"Google will ask for one extra permission, so Roster Hero can create it. It can only change calendars it created itself.":"";
+    $("wcP2").textContent=kind==="google"&&!t.noExtra?"Roster Hero can only change calendars it created itself.":"";
     $("wcP2").hidden=!$("wcP2").textContent;
     $("wc").hidden=false;
     const done=v=>{$("wc").hidden=true;$("wcYes").onclick=$("wcNo").onclick=null;res(v)};
@@ -2868,9 +2870,11 @@ async function gcFindWork(){
 }
 async function gcCreateWork(){
   const id=$("gcClient").value.trim();
-  await loadGIS();
-  GC.client=google.accounts.oauth2.initTokenClient({client_id:id,scope:GSCOPE_WORK,callback:()=>{},error_callback:e=>gcMsg("Permission was cancelled or blocked ("+((e&&e.type)||"error")+").")});
-  GC.token=null;await gcToken();
+  if(!(GC.token&&Date.now()<GC.exp)){ // already allowed when they connected, so no second Google screen
+    await loadGIS();
+    GC.client=google.accounts.oauth2.initTokenClient({client_id:id,scope:GSCOPE_WORK,callback:()=>{},error_callback:e=>gcMsg("Permission was cancelled or blocked ("+((e&&e.type)||"error")+").")});
+    GC.token=null;await gcToken();
+  }
   const c=await gcApi("/calendars",{method:"POST",body:JSON.stringify({summary:WORK_NAME,description:"Shifts and days off added by "+APP_CONFIG.name+".",timeZone:GC.tz})});
   lsSet("rosterWorkCalG",c.id);lsSet("rosterGcTarget",c.id);
   return c.id;
@@ -3298,6 +3302,7 @@ xRender();
 document.querySelectorAll("#xtras .set input").forEach(e=>e.addEventListener("input",()=>{if(days.length){pay();swapCalc()}}));
 
 /* ---------- Setup (pay point + salary sacrifice) ---------- */
+$("stEditBtn").addEventListener("click",()=>{$("stEdit").hidden=false;$("stEditBtn").hidden=true;stRender()});
 $("stAdd").addEventListener("click",()=>stAdd());$("stSaveBtn").addEventListener("click",()=>stSave());stRender();
 function syncSac(){const y=$("su_yes").checked;$("suSac").hidden=!y;if(y&&!$("suList").children.length)$("suList").appendChild(suRow({type:"other",amt:0}))}
 function stSummary(){
@@ -3316,7 +3321,7 @@ function openSetup(){
 function closeSetup(){$("setup").hidden=true;document.body.style.overflow="";lsSet("rosterSetupDone","1")}
 $("su_yes").addEventListener("change",syncSac);$("su_no").addEventListener("change",syncSac);
 $("suSkip").addEventListener("click",closeSetup);
-$("suTimesChange").addEventListener("click",()=>{closeSetup();if(window.go)go("roster");const b=$("stBox");b.open=true;b.scrollIntoView({block:"start"})});
+$("suTimesChange").addEventListener("click",()=>{closeSetup();if(window.go)go("roster");const b=$("stBox");b.open=true;$("stEdit").hidden=false;$("stEditBtn").hidden=true;b.scrollIntoView({block:"start"})});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("setup").hidden)closeSetup()});
 function suApply(){
   if($("su_pp").value){$("pp").value=$("su_pp").value;$("pp").dispatchEvent(new Event("change"))}
@@ -3545,7 +3550,7 @@ function renderPlan(){
     $("hrStatus").textContent="Free months earned so far: "+HR.rewards+" of "+HR.cap+".";
   }else if(showRef&&!HR.link&&!HR.busy)loadReferral();
   $("prevPanel").hidden=!APP_CONFIG.preview;
-  $("pvWelcome").addEventListener("click",()=>{["rosterTerms","rosterSetupDone","rosterGuide","rosterGuideChk"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload()});
+  $("pvWelcome").addEventListener("click",()=>{["rosterTerms","rosterSetupDone","rosterWizDone","rosterSkip","rosterGuide","rosterGuideChk"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload()});
   document.querySelectorAll(".tabs a,.tabbar a").forEach(a=>a.classList.toggle("lk",pageLocked((a.getAttribute("href")||"").slice(1))));
   applyCalLock();
   if(window.flow)flow();
@@ -3767,17 +3772,25 @@ function wzCalMsg(){
   $("wzNext").textContent=(g||m||WZ.apple)?"Next":"Skip for now";
 }
 $("wzNext").addEventListener("click",()=>{if(WZ.n===3)suApply();wzGo(WZ.n+1)});
-$("wzBack").addEventListener("click",()=>{if(WZ.n===WZ.total){suApply();closeSetup();return}wzGo(WZ.n-1)});
+$("wzBack").addEventListener("click",()=>{if(WZ.n===WZ.total){wzFinish(false);return}wzGo(WZ.n-1)});
 const fteNote=()=>{const v=parseFloat($("x_fte").value),n=$("x_fteNote");n.textContent=v>0&&v<=1?"That is "+(Math.round(v*7600)/100)+" hours a fortnight. If you work fewer, the estimate adds the difference at your base rate.":"Your share of a full-time job: 1 is full time, 0.8 is four days in five. It is on your contract. Leave blank if full time."};
 $("x_fte").addEventListener("input",()=>{fteNote();const w=$("su_fte");if(w&&w.value!==$("x_fte").value)w.value=$("x_fte").value});fteNote();
 $("su_fte").addEventListener("input",()=>{$("x_fte").value=$("su_fte").value;$("x_fte").dispatchEvent(new Event("input",{bubbles:true}))});
 $("wzMs").addEventListener("click",async()=>{$("wzCalMsg").textContent="Opening Outlook…";try{await msConnect()}catch(e){}wzCalMsg();if(!(MS.cals&&MS.cals.length)){const t=$("msStatus")&&$("msStatus").textContent;if(t)$("wzCalMsg").textContent=t}});
 $("wzApple").addEventListener("click",()=>{WZ.apple=true;$("wzCalMsg").textContent="✓ Apple Calendar: once your roster is read, tap “Apple Calendar” and it adds your shifts. Nothing to sign in to.";$("wzNext").textContent="Next"});
 $("wzGcal").addEventListener("click",async()=>{$("wzCalMsg").textContent="Opening Google…";try{await gcConnect()}catch(e){}wzCalMsg();if(!GC.cals.length)$("wzCalMsg").textContent=$("gcStatus").textContent});
-$("wzShot").addEventListener("click",()=>{suApply();lsSet("rosterWizTimes","1");closeSetup();if(window.go)go("roster");$("file").click()});
+function wzFinish(withShot){
+  suApply();lsSet("rosterWizDone","1");if(withShot)lsSet("rosterWizTimes","1");closeSetup();
+  $("wdShot").hidden=!withShot;$("wdGo").textContent=withShot?"I’ll do it later":"Open my roster";
+  $("wzDone").hidden=false;
+}
+$("wzShot").addEventListener("click",()=>wzFinish(true));
+$("wdGo").addEventListener("click",()=>{$("wzDone").hidden=true;if(window.go)go("roster");scrollTo(0,0)});
+$("wdShot").addEventListener("click",()=>{$("wzDone").hidden=true;if(window.go)go("roster");$("file").click()});
 
 /* ---------- Landing choices ---------- */
-function syncLanding(){$("welcome").dataset.done=(lsGet("rosterSetupDone")||lsGet("rosterSkip"))?"1":""}
+function wizDone(){return !!(lsGet("rosterWizDone")||(lsGet("rosterSetupDone")&&lsGet(STORAGE_KEY)))}
+function syncLanding(){$("welcome").dataset.done=(lsGet("rosterSetupDone")||lsGet("rosterSkip"))?"1":"";$("welcome").dataset.wiz=wizDone()?"1":""}
 $("wlWiz").addEventListener("click",()=>{entered=true;flow();wzOpen()});
 $("wlSkip").addEventListener("click",e=>{e.preventDefault();lsSet("rosterSkip","1");entered=true;flow()});
 
@@ -3841,7 +3854,7 @@ flow();
   function setOff(v){lsSet("rosterGuide",v?"off":"on");if(v)clear();else{flag={pp:false,sac:false};tick()}syncAgain()}
   function clear(){if(cur)cur.classList.remove("gl");cur=null;curKey="";bub.hidden=true}
   function pick(){
-    const wl=$("welcome"),su=$("setup");if(vis($("rv"))||vis($("bx"))||$("setup").dataset.mode==="wiz")return null;
+    const wl=$("welcome"),su=$("setup");if(vis($("rv"))||$("setup").dataset.mode==="wiz")return null;
     if(vis(wl)){
       if(wl.classList.contains("back"))return null;
       if(!$("wlAgree").checked)return{k:"agree",el:$("wlAgree").closest("label"),t:"Tick this box to agree to the Terms and Privacy policy.",pref:"below"};
@@ -4039,6 +4052,27 @@ $("hubTimes").addEventListener("click",e=>{e.preventDefault();go("roster");const
     $("plShortMore").hidden=items.length<=6;$("plShortMore").textContent=showAll?"Show fewer":"Show all "+items.length;
     summary();
   }
+  const doneKey=()=>"rosterPlanDone:"+key(start);
+  const doneLoad=()=>{try{return JSON.parse(lsGet(doneKey())||"{}")||{}}catch(e){return {}}};
+  const wordFor=c=>SHIFTS[c]?SHIFTS[c].name:(EXTRA[c]||c);
+  function bossList(plan,dl){
+    const rows=dl.filter(d=>plan[key(d)]);
+    $("plBoss").hidden=!rows.length;
+    const box=$("plBossList");box.replaceChildren();
+    const done=doneLoad();
+    rows.forEach(d=>{
+      const k=key(d),c=plan[k],l=document.createElement("label");l.className="bossrow";
+      const i=document.createElement("input");i.type="checkbox";i.checked=!!done[k];
+      i.addEventListener("change",()=>{const o=doneLoad();if(i.checked)o[k]=1;else delete o[k];lsSet(doneKey(),JSON.stringify(o));l.classList.toggle("ok",i.checked)});
+      l.classList.toggle("ok",i.checked);
+      l.append(i,el("span","bd",fdate(d)),el("span","bc",c+" · "+wordFor(c)));
+      box.appendChild(l);
+    });
+  }
+  function bossText(){
+    const plan=load();
+    return dayList().filter(d=>plan[key(d)]).map(d=>fdate(d)+": "+plan[key(d)]+" ("+wordFor(plan[key(d)])+")").join("\n");
+  }
   function summary(){
     const plan=load(),dl=dayList(),cnt={};
     dl.forEach(d=>{const c=plan[key(d)];if(c)cnt[c]=(cnt[c]||0)+1});
@@ -4046,6 +4080,7 @@ $("hubTimes").addEventListener("click",e=>{e.preventDefault();go("roster");const
     $("plSum").textContent=parts.length?"So far: "+parts.join(", ")+" ("+Object.values(cnt).reduce((a,b)=>a+b,0)+" of "+len+" days planned)":"Nothing planned yet.";
     const arr=dl.map(d=>{const c=plan[key(d)]||"";return{date:d,code:SHIFTS[c]?c:"X"}});
     let fl=[];try{fl=flagsFor(arr)}catch(e){}
+    bossList(plan,dl);
     const fb=$("plFlags");fb.replaceChildren();
     if(fl.length){fb.append(el("div","",""));const t=el("div","","Heads up");t.style.cssText="font-weight:600;margin-top:12px";fb.append(t);fl.forEach(x=>fb.append(el("div","ph bad",x)))}
   }
@@ -4071,7 +4106,12 @@ $("hubTimes").addEventListener("click",e=>{e.preventDefault();go("roster");const
   $("plNext").addEventListener("click",()=>setStart(addD(start,len)));
   $("plStart").addEventListener("change",()=>{const v=$("plStart").value;if(/^\d{4}-\d{2}-\d{2}$/.test(v)){const p=v.split("-").map(Number);setStart(new Date(p[0],p[1]-1,p[2]))}});
   $("plShortMore").addEventListener("click",()=>{showAll=!showAll;render()});
-  $("plClear").addEventListener("click",()=>{store({});render()});
+  $("plClear").addEventListener("click",()=>{store({});lsSet(doneKey(),"{}");render()});
+  $("plBossCopy").addEventListener("click",async()=>{
+    const t=bossText();
+    try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(x){}a.remove()}
+    flashBtn("plBossCopy","Copying…","List copied");
+  });
   let opened=false;
   function open(){if(!opened||!start){defaults();opened=true}render();refresh()}
   addEventListener("hashchange",()=>{if((location.hash||"")==="#planner")open()});
@@ -4159,6 +4199,7 @@ showResume();
 
 /* Quick actions show what they did on the button itself. */
 [["dl","Preparing spreadsheet…","Spreadsheet saved"],["icsGo","Preparing file…","Calendar file ready"],["icsAdd","Preparing file…","Calendar file ready"],["addShift","Saving…","Day saved"],["rpCopy","Copying…","Details copied"],["hrCopy","Copying…","Link copied"]].forEach(([id,w,d])=>{const b=$(id);if(b)b.addEventListener("click",()=>flashBtn(id,w,d))});
+stRefresh();
 /* ---- Calendar memory (1.9.0): keep the last events, reconnect Google quietly, keep every Connect / Refresh button in step ---- */
 function calBtns(){
   const work=window.calBtnsWork!==undefined?window.calBtnsWork:false;let g=false,m=false;
@@ -4235,14 +4276,13 @@ function calBarAll(){CALBARS.forEach(calBarOne)}
 })();
 /* ---- Reading progress shows on the button itself, not in a small caption (1.9.0) ---- */
 (function(){
-  const st=$("ocrStatus"),fb=$("fileBtn"),bg=$("bxGo");if(!st||!fb)return;
-  const IDLE=fb.textContent,BIDLE=bg?bg.textContent:"";
+  const st=$("ocrStatus"),fb=$("fileBtn");if(!st||!fb)return;
+  const IDLE=fb.textContent;
   function mirror(){
     const t=(st.textContent||"").trim(),busy=/…/.test(t);
     fb.classList.toggle("busy",busy);fb.textContent=busy?"⏳ "+t:IDLE;
-    if(fb.parentNode&&busy)fb.setAttribute("aria-busy","true");else fb.removeAttribute("aria-busy");
+    if(busy)fb.setAttribute("aria-busy","true");else fb.removeAttribute("aria-busy");
     st.hidden=busy;
-    if(bg&&!$("bx").hidden){if(busy){bg.textContent="⏳ "+t;bg.disabled=true}else if(bg.textContent!==BIDLE&&/^⏳/.test(bg.textContent)){bg.textContent=BIDLE}}
   }
   new MutationObserver(mirror).observe(st,{childList:true,characterData:true,subtree:true});mirror();
 })();
