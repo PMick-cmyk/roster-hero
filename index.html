@@ -571,6 +571,27 @@ button.bad{background:#c43d4b!important;color:#fff!important;border-color:#c43d4
 .twendbox{width:100%;max-width:380px;text-align:center;display:grid;gap:12px}
 .twendbox h2{font:800 1.8rem/1.1 var(--display);margin:0;color:#1b1750}.twendbox p{margin:0;color:#3a3670}
 @media(prefers-reduced-motion:reduce){.twch,.twch.sp,.twch.ex{animation:none!important;transition:none!important}}
+#page-planner{--tile:"📅"}
+.plnav{display:grid;grid-template-columns:48px 1fr 48px;gap:8px;align-items:center}
+.plnav button{width:auto;min-width:0;padding:8px 0;font-size:1.4rem;line-height:1}
+.pltitle{text-align:center;line-height:1.25}.pltitle strong{display:block}
+.plrow{display:grid;grid-template-columns:78px 1fr 112px;gap:8px;align-items:center;padding:8px 6px;border-bottom:1px solid var(--line-s,#e4e6f2);border-radius:8px}
+.plrow.we{background:rgba(120,130,200,.07)}
+.plrow.ph{background:#fff1dc}
+.plrow.flash{background:#e7e4ff}
+.plrow .pld{font-weight:600;font-size:.9rem}
+.plrow select{min-width:0;width:100%;padding:6px 8px;font-size:.9rem;min-height:40px}
+.plm{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+.chip{display:inline-block;max-width:100%;padding:2px 8px;border-radius:999px;font-size:.74rem;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip.ev{background:#e8ecff;color:#2b2a7a}.chip.more{background:#f0f1f7;color:#555}
+.chip.hol{background:#ff9f1c;color:#3a2200;font-weight:600}
+.plhl{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid var(--line-s,#e4e6f2)}.plhl strong{min-width:92px}
+.plsl{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line-s,#e4e6f2);text-decoration:none;color:inherit}
+.plsl strong{min-width:92px;font-size:.9rem}.plsl span.hol{color:#b45309;font-weight:600}
+.tabbar{grid-template-columns:repeat(7,1fr)!important}.tabbar a{font-size:.6rem!important;padding:7px 0 6px!important;letter-spacing:-.01em;white-space:nowrap}.tabbar a svg{width:21px;height:21px}
+
+.tabbar{grid-template-columns:repeat(5,1fr)!important}.tabbar a{font-size:.68rem!important}
+#page-planner .pagehead h2{margin-top:0}
 </style>
 </head>
 <body>
@@ -580,7 +601,7 @@ button.bad{background:#c43d4b!important;color:#fff!important;border-color:#c43d4
     <div><h1 id="appName">Roster Hero</h1> <span class="betatag" title="Roster Hero is in beta: new and still being polished">Beta</span><p class="sub">Your roster, pay and swaps. Stays on your phone.</p></div>
     <a class="planchip" id="planChip" href="#plan">Early access</a>
   </div>
-  <nav class="tabs" aria-label="Pages"><a href="#roster">Roster</a><a href="#pay">Pay</a><a href="#swaps">Swap</a><a href="#settings">Setup</a></nav>
+  <nav class="tabs" aria-label="Pages"><a href="#roster">Roster</a><a href="#pay">Pay</a><a href="#swaps">Swap</a><a href="#planner">Planner</a><a href="#settings">Setup</a></nav>
 </div></header>
 <main>
 
@@ -647,6 +668,7 @@ button.bad{background:#c43d4b!important;color:#fff!important;border-color:#c43d4
   <p class="hint">Google and Outlook: adding again updates, never duplicates. Apple and CSV: import once only.</p>
 </div>
 
+<div class="card"><h2>Roster Planner</h2><p class="hint" style="margin:0 0 10px">Mark the shifts you would like next roster, with your calendar events and public holidays alongside.</p><a class="nextlink" href="#planner">Open the Roster Planner &rarr;</a></div>
 <p class="next"><a class="nextlink" href="#pay">Next: see my pay &rarr;</a></p>
 </section>
 <section class="view" id="page-pay" aria-label="Pay estimate">
@@ -746,32 +768,36 @@ button.bad{background:#c43d4b!important;color:#fff!important;border-color:#c43d4
 <p class="next"><a class="nextlink" href="#swaps">Next: swap a shift &rarr;</a></p>
 </section>
 <section class="view" id="page-swaps" aria-label="Swap a shift">
-<header class="pagehead"><h2>Swap a shift</h2><p>Try a swap before you agree to it.</p></header>
+<header class="pagehead"><h2>Swap a shift</h2><p>Try a swap before you agree to it. See the pay effect, the roster rules you have set, and any clashes with your personal calendar.</p></header>
 <div class="card empty"><p class="hint" style="margin:0 0 12px">No roster yet. Read or enter one on the Roster page first.</p><a class="nextlink" href="#roster">Go to Roster &rarr;</a></div>
 <div class="card" id="swap" hidden>
-  <h2>Test a shift swap</h2>
-  <p class="hint" style="margin:0 0 4px">Pick the day(s) that would change and what they’d become. Nothing is saved until you apply it.</p>
+  <h2>Try a swap</h2>
+  <p class="hint" style="margin:0 0 4px">Pick the day that would change, then what it would become. You will see the pay effect straight away. Nothing is saved until you tap Save.</p>
   <div id="swrows"></div>
+  <button type="button" id="swMore" class="sec" style="margin-top:8px">+ Add another day</button>
   <div id="swres"></div>
-  <details id="ruleBox" style="margin-top:14px"><summary>Roster rules (tap to change)</summary>
-    <p class="hint">Warnings only — they never block a swap.</p>
-    <label class="chk"><input type="checkbox" id="rl_le"><span>Warn me about a late shift followed by an early start</span></label>
-    <label class="chk"><input type="checkbox" id="rl_nw"><span>Warn me about night shifts that start on a Friday or Saturday</span></label>
-    <label class="chk"><input type="checkbox" id="rl_ph"><span>Warn me when I’d work a public holiday</span></label>
-    <label class="chk"><input type="checkbox" id="rl_gapOn"><span>Warn me if there’s less than <input id="rl_gap" type="number" min="0" max="48" step="0.5" style="width:70px;display:inline-block"> hours between shifts</span></label>
-    <label class="chk"><input type="checkbox" id="rl_restOn"><span>After a night shift, I want at least <input id="rl_rest" type="number" min="1" max="7" step="1" style="width:60px;display:inline-block"> days off before any other shift</span></label>
-    <label class="chk"><input type="checkbox" id="rl_nOn"><span>Warn me about more than <input id="rl_n" type="number" min="1" max="14" step="1" style="width:60px;display:inline-block"> nights in a row</span></label>
-    <label class="chk"><input type="checkbox" id="rl_fOn"><span>Warn me about more than <input id="rl_f" type="number" min="1" max="14" step="1" style="width:60px;display:inline-block"> shifts in a fortnight</span></label>
-  </details>
-  <h2 style="margin-top:16px">Record this change</h2>
+  <details id="noteBox" style="margin-top:14px"><summary>Add a note (optional)</summary>
   <div class="set">
     <label for="swapWho">Colleague (optional)</label><input id="swapWho" type="text" maxlength="80" placeholder="Name or initials">
     <label for="swapStatus">Status</label><select id="swapStatus"><option value="Proposed">Proposed</option><option value="Confirmed">Confirmed</option></select>
   </div>
   <label for="swapNote" class="hint" style="display:block;margin-top:10px">Comment / reminder</label><span class="hint" style="display:block;margin:2px 0 4px">Your colleague's name and this comment are noted on your calendar event for that day, once the swap is approved and you upload it to your calendar.</span>
   <textarea id="swapNote" placeholder="Who agreed to what? Add any useful reminder…" style="min-height:76px"></textarea>
-  <button id="swapply" class="sec" style="margin-top:10px" hidden>Save change to roster</button>
-  <h2 style="margin-top:18px">Change history</h2>
+  </details>
+<button id="swapply" style="margin-top:10px" hidden>Save change to roster</button>
+<details id="ruleBox" style="margin-top:14px"><summary>Roster rules (tap to change)</summary>
+    <p class="hint">After you try a swap, the app warns you if it breaks any rule you’ve switched on. These are warnings only, and they never stop a swap.</p>
+    <label class="chk"><input type="checkbox" id="rl_le"><span>Warn me about a late shift followed by an early start</span></label>
+    <label class="chk"><input type="checkbox" id="rl_gapOn"><span>Warn me if there’s less than <input id="rl_gap" type="number" min="0" max="48" step="0.5" style="width:70px;display:inline-block"> hours between shifts</span></label>
+    <label class="chk"><input type="checkbox" id="rl_restOn"><span>After a night shift, I want at least <input id="rl_rest" type="number" min="1" max="7" step="1" style="width:60px;display:inline-block"> days off before any other shift</span></label>
+    <details style="margin-top:6px"><summary>More rules</summary>
+    <label class="chk"><input type="checkbox" id="rl_nw"><span>Warn me about night shifts that start on a Friday or Saturday</span></label>
+    <label class="chk"><input type="checkbox" id="rl_ph"><span>Warn me when I’d work a public holiday</span></label>
+    <label class="chk"><input type="checkbox" id="rl_nOn"><span>Warn me about more than <input id="rl_n" type="number" min="1" max="14" step="1" style="width:60px;display:inline-block"> nights in a row</span></label>
+    <label class="chk"><input type="checkbox" id="rl_fOn"><span>Warn me about more than <input id="rl_f" type="number" min="1" max="14" step="1" style="width:60px;display:inline-block"> shifts in a fortnight</span></label>
+    </details>
+  </details>
+    <h2 style="margin-top:18px">Change history</h2>
   <div id="changeHistory" class="hint">No changes recorded yet.</div>
   <h2 style="margin-top:18px">Family calendar</h2>
   <label class="btn sec" for="cal">Load calendar file (.ics)</label>
@@ -929,7 +955,7 @@ button.bad{background:#c43d4b!important;color:#fff!important;border-color:#c43d4
 </section>
 <section class="view" id="page-plan" aria-label="Plan and account">
 <p class="backlink"><a href="#settings">&lsaquo; Setup</a></p>
-<header class="pagehead"><h2>Plan</h2><p>Unlock everything, or manage your subscription.</p></header>
+<header class="pagehead"><h2>My Account</h2><p>Unlock everything, or manage your subscription.</p></header>
 
 <div class="card" id="prevPanel" hidden>
   <h2>Preview tools</h2>
@@ -1067,6 +1093,42 @@ button.bad{background:#c43d4b!important;color:#fff!important;border-color:#c43d4
 <p class="next"><a class="nextlink" href="#roster">&larr; Back to the app</a></p>
 </div>
 </section>
+<section class="view" id="page-planner" aria-label="Roster Planner">
+<header class="pagehead"><h2>Roster Planner</h2><p>Mark the shifts you would like for the next roster period. Your calendar events and public holidays show on each day, so you can plan around them.</p></header>
+
+<div class="card">
+  <div class="plnav">
+    <button type="button" id="plPrev" class="sec" aria-label="Earlier period">&lsaquo;</button>
+    <div class="pltitle"><strong id="plTitle"></strong><span class="hint" id="plLen"></span></div>
+    <button type="button" id="plNext" class="sec" aria-label="Later period">&rsaquo;</button>
+  </div>
+  <details style="margin-top:10px"><summary>Change the start date</summary>
+    <div class="set"><label for="plStart">First day of the period</label><input id="plStart" type="date"></div>
+  </details>
+  <p class="hint" id="plSrc" style="margin:10px 0 0"></p>
+</div>
+
+<div class="card" id="plHol" hidden>
+  <h2>Public holidays in this period</h2>
+  <div id="plHolList"></div>
+</div>
+
+<div class="card" id="plShort">
+  <h2>On your calendar</h2>
+  <div id="plShortList" class="hint">Nothing to show yet.</div>
+  <button type="button" id="plShortMore" class="sec" style="margin-top:8px" hidden>Show all</button>
+</div>
+
+<div class="card">
+  <h2>Your shifts</h2>
+  <p class="hint" style="margin:0 0 8px">Pick the shift you want on each day. It saves on this phone as you go.</p>
+  <div id="plDays"></div>
+  <div id="plSum" class="hint" style="margin-top:10px"></div>
+  <div id="plFlags"></div>
+  <button type="button" id="plClear" class="sec" style="margin-top:10px">Clear this period</button>
+</div>
+<p class="next"><a class="nextlink" href="#roster">Back to roster &rarr;</a></p>
+</section>
 </main>
 <div id="setup" hidden role="dialog" aria-modal="true" aria-labelledby="suTitle">
   <div class="sheet">
@@ -1077,9 +1139,8 @@ button.bad{background:#c43d4b!important;color:#fff!important;border-color:#c43d4
 
     <div class="wzs wzonly" data-wz="1">
       <p class="hint" style="margin-top:0">Do this first, so Roster Hero can warn you about clashes with your other plans the moment your roster is read. You can skip it and do it later in Setup.</p>
-      <div class="stack"><button type="button" id="wzGcal">📅 Connect Google Calendar</button></div>
+      <div class="stack"><button type="button" id="wzGcal">📅 Google Calendar</button><button type="button" id="wzMs" class="sec">📅 Outlook</button><button type="button" id="wzApple" class="sec">📅 Apple Calendar</button></div>
       <p class="hint" id="wzCalMsg" role="status"></p>
-      <p class="hint">Outlook and Apple Calendar are in Setup &rarr; Calendar.</p>
     </div>
     <div class="wzs" data-wz="2">
     <label for="su_pp" class="fieldlabel">Your pay point</label>
@@ -1112,9 +1173,9 @@ button.bad{background:#c43d4b!important;color:#fff!important;border-color:#c43d4
     <div class="wzs wzonly" data-wz="4">
       <p class="hint" style="margin-top:0">Last step. Roster Hero reads a screenshot of your roster:</p>
       <ol class="steps">
-        <li>Open <strong>BOSS</strong> and go to your roster.</li>
-        <li>Show the whole roster period, with the dates and shift codes visible.</li>
-        <li>Take a screenshot. <small>(Android: Power + Volume down. iPhone: Side button + Volume up.)</small></li>
+        <li>On your phone, open <strong>BOSS</strong> in <strong>desktop mode</strong> (in your browser menu, tick “Desktop site”) and go to your roster.</li>
+        <li>Turn your phone on its side, so it is in <strong>landscape</strong>, and show the whole roster period with the dates and shift codes visible.</li>
+        <li>Take the screenshot in landscape. <small>(Android: Power + Volume down. iPhone: Side button + Volume up.)</small></li>
         <li>Come back here and choose it. It takes about a minute to read.</li>
       </ol>
       <div class="stack"><button type="button" id="wzShot">📷 Choose my roster screenshot</button></div>
@@ -1202,7 +1263,7 @@ button.bad{background:#c43d4b!important;color:#fff!important;border-color:#c43d4
     </div>
   </div>
 </div>
-<nav class="tabbar" aria-label="Pages"><a href="#roster"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16"/></svg><span>Roster</span></a><a href="#pay"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6 12h.01M18 12h.01"/></svg><span>Pay</span></a><a href="#swaps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg><span>Swap</span></a><a href="#settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg><span>Setup</span></a></nav>
+<nav class="tabbar" aria-label="Pages"><a href="#roster"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16"/></svg><span>Roster</span></a><a href="#pay"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6 12h.01M18 12h.01"/></svg><span>Pay</span></a><a href="#swaps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg><span>Swap</span></a><a href="#planner"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3M13 14h3M8 17.5h3"/></svg><span>Planner</span></a><a href="#settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg><span>Setup</span></a></nav>
 
 <script>
 /* Tour demo mode: the tour runs the real app in a hidden frame named rhdemo, with its own memory-only storage so a user's saved data is never touched. */
@@ -1226,7 +1287,7 @@ window.addEventListener("load",function(){setTimeout(function(){
 })();
 </script>
 <script>
-const APP_CONFIG={name:"Roster Hero",version:"1.7.4",preview:true,ratesUpdated:"19 November 2026",supportEmail:"pekinmichael@gmail.com",businessName:"Roster Hero",abn:"36 119 705 048"}; // setup_roster.py fills these in
+const APP_CONFIG={name:"Roster Hero",version:"1.8.0",preview:true,ratesUpdated:"19 November 2026",supportEmail:"pekinmichael@gmail.com",businessName:"Roster Hero",abn:"36 119 705 048"}; // setup_roster.py fills these in
 const SHIFTS={E:{name:"Early",s:"07:00",e:"15:30"},L:{name:"Late",s:"13:00",e:"21:30"},N:{name:"Night",s:"21:00",e:"07:30"},N2:{name:"Night",s:"21:00",e:"07:30"}};
 const ORDER=["E","L","N","N2","X","A"];
 const COL={E:["#ffc83d","#2a1c00"],L:["#8db4ff","#0b1d4d"],N:["#b79cff","#25104f"],N2:["#b79cff","#25104f"],X:["#e3e8f7","#3a4570"],A:["#7ee0c0","#08382b"]};
@@ -1739,7 +1800,7 @@ function buildSwap(){
   const box=$("swrows"),prev=keepSel?[...box.querySelectorAll("select")].map(x=>x.value):[];keepSel=true;
   box.innerHTML="";
   for(let i=0;i<3;i++){
-    const r=document.createElement("div");r.className="set";
+    const r=document.createElement("div");r.className="set";if(i&&!prev[i*2])r.style.display="none";
     const d=document.createElement("select"),c=document.createElement("select");
     d.id="sd"+i;c.id="sc"+i;
     d.append(new Option(i?"Another day (optional)…":"Choose a day…",""));
@@ -1750,8 +1811,10 @@ function buildSwap(){
     r.append(d,c);box.appendChild(r);
     d.addEventListener("change",swapCalc);c.addEventListener("change",()=>{if(c.value==="__more"){fillCodes(c,"","→ ",false);c.value=ORDER[0]}swapCalc()});
   }
-  swapCalc();renderHistory();
+  swMoreSync();swapCalc();renderHistory();
 }
+function swMoreSync(){const rows=[...$("swrows").children],hid=rows.filter(r=>r.style.display==="none");$("swMore").hidden=!hid.length}
+$("swMore").addEventListener("click",()=>{const r=[...$("swrows").children].find(r=>r.style.display==="none");if(r)r.style.display="";swMoreSync()});
 function swapCalc(){
   if(!days.length){const b=$("swres");if(b)b.replaceChildren();$("swapply").hidden=true;window._pend=null;return}
   if(!$("pp").value){const b=$("swres");if(b)b.replaceChildren();return}
@@ -1770,13 +1833,10 @@ function swapCalc(){
   const cnt=a=>[0,1].map(k=>a.filter((x,i)=>Math.floor(i/14)===k&&SHIFTS[x.code]).length).join(" / ");
   addRow(box,"Shifts per fortnight",cnt(days)+" → "+cnt(sc));
   const before=new Set(flagsFor(days)),nf=flagsFor(sc).filter(x=>!before.has(x));
-  const t1=document.createElement("div");t1.style.cssText="font-weight:600;margin-top:12px";t1.textContent="Roster rules";box.appendChild(t1);
-  if(!nf.length){const el=document.createElement("div");el.className="ph";el.textContent="Nothing new flagged.";box.appendChild(el)}
+  if(!nf.length){const el=document.createElement("div");el.className="ph";el.style.cssText="margin-top:12px;background:#e5f4e4;color:#14532d";el.textContent="✓ Nothing breaks your roster rules.";box.appendChild(el)}else{const t1=document.createElement("div");t1.style.cssText="font-weight:600;margin-top:12px";t1.textContent="Heads up";box.appendChild(t1)}
   nf.forEach(x=>{const el=document.createElement("div");el.className="ph bad";el.textContent=x;box.appendChild(el)});
-  const t2=document.createElement("div");t2.style.cssText="font-weight:600;margin-top:12px";t2.textContent="Family calendar";box.appendChild(t2);
-  const note=(txt,bad)=>{const el=document.createElement("div");el.className="ph"+(bad?" bad":"");el.textContent=txt;box.appendChild(el)};
-  if(!calEvents.length){note("Load your family calendar below to check for clashes.");}
-  else{
+    const note=(txt,bad)=>{const el=document.createElement("div");el.className="ph"+(bad?" bad":"");el.textContent=txt;box.appendChild(el)};
+  if(calEvents.length){const t2=document.createElement("div");t2.style.cssText="font-weight:600;margin-top:12px";t2.textContent="Calendar clashes";box.appendChild(t2);
     const inst=instances();let any=false;
     ch.forEach(c=>{
       if(!SHIFTS[c.code])return;
@@ -2611,7 +2671,7 @@ $("file").addEventListener("change",async e=>{
     lastScan.days=ocrDraft.length;
     showOCRRows();if(ocrDraft.length)rvOpen(0);
     if(!ocrDraft.length&&rawText){const raw=document.createElement("details"),sum=document.createElement("summary"),pre=document.createElement("pre");sum.textContent="Show text recognised (for troubleshooting)";pre.textContent=rawText;pre.style.whiteSpace="pre-wrap";raw.append(sum,pre);$("ocrResults").appendChild(raw)}
-  }catch(err){lastScan.error=String(err&&err.message||err).slice(0,200);$("ocrStatus").textContent="Could not read screenshot: "+(err.message||err);}
+  }catch(err){lastScan.error=String(err&&err.message||err).slice(0,200);$("ocrStatus").textContent=/Worker|origin|blob|importScripts|Failed to fetch|NetworkError/i.test(String(err&&err.message||err))?"The scanner could not start here. Open Roster Hero from its own web address (not from a chat or file preview), check you are online, and try again.":"Could not read screenshot: "+(err.message||err);}
   finally{$("scanReport").hidden=false}
 });
 
@@ -3479,14 +3539,13 @@ const BILLING={
   api:"",              // address of the payments Worker (payments/worker.js), e.g. https://roster-hero-pay.yourname.workers.dev
   portalUrl:"",         // payment provider's customer portal link (Stripe: Customer portal)
   licenceKey:null,      // public key (JWK) that checks licence keys; made by licence_tool.mjs
-  lockedPages:["pay","swaps","calendar"], // pages that need a subscription. Scanning and checking the roster stays free so people can try it first.
-  defaultPlan:"year",
+  lockedPages:["pay","swaps","calendar","planner"], // pages that need a subscription. Scanning and checking the roster stays free so people can try it first.
+  defaultPlan:"monthly",
   plans:[
-    {id:"monthly",name:"Monthly",months:1,price:9.99,link:""},
-    {id:"half",name:"6 months",months:6,price:42.98,link:"",badge:"Popular"},
-    {id:"year",name:"12 months",months:12,price:68.98,link:"",badge:"Best value"}
+    {id:"monthly",name:"Monthly",months:1,price:5,link:""},
+    {id:"year",name:"12 months",months:12,price:50,link:"",badge:"2 months free"}
   ],
-  pro:["Read your roster from a screenshot (free to try)","Check and edit every shift","Pay and take-home estimates","Swap a shift","One-tap sync to Google and Outlook calendars, or a file for Apple","Priority support"],
+  pro:["Read your roster from a screenshot (free to try)","Check and edit every shift","Pay and take-home estimates","Swap a shift","Roster Planner for next month","One-tap sync to Google and Outlook calendars, or a file for Apple","Priority support"],
   free:[],           // only used when paidOnly is false
   fine:"Prices in AUD. Subscriptions renew until you cancel, and you can cancel any time from Manage subscription."
 };
@@ -3579,7 +3638,7 @@ function renderPlan(){
   $("plManage").hidden=!(on&&(BILLING.api||BILLING.portalUrl)&&(s==="pro"||s==="expired")&&previewMode()==="");
   $("plRestoreBox").hidden=!(BILLING.enabled&&BILLING.api);
   $("plCodeBox").hidden=!BILLING.enabled;
-  $("plIntro").textContent=on?"Pick a billing period. The longer you commit, the less you pay each month."+(trialN()>0?(lsGet("heroRef")&&trialN()!==BILLING.trialDays?" A friend invited you, so every plan starts with a "+trialN()+"-day free trial.":" Every plan starts with a "+trialN()+"-day free trial."):""):"Plans aren’t open yet. This is what’s planned, and you can ask to be told when they open.";
+  $("plIntro").textContent=on?"$5 a month, cancel any time. Or pay for a year and get two months free."+(trialN()>0?(lsGet("heroRef")&&trialN()!==BILLING.trialDays?" A friend invited you, so every plan starts with a "+trialN()+"-day free trial.":" Every plan starts with a "+trialN()+"-day free trial."):""):"Plans aren’t open yet. This is what’s planned, and you can ask to be told when they open.";
   if(s==="pro")$("ckBox").hidden=true;
   $("planPick").hidden=(s==="pro")||!$("ckBox").hidden;
   $("plRemove").hidden=!lsGet(PLAN_KEYS.lic);
@@ -3793,7 +3852,7 @@ buildPlans();planBoot();
 
 
 /* ---------- Setup wizard: one question per screen ---------- */
-const WZ={n:1,total:4,titles:["Connect your calendar","Your pay point","Salary sacrifice and deductions","Your roster screenshot"]};
+const WZ={n:1,apple:false,total:4,titles:["Connect your calendar","Your pay point","Salary sacrifice and deductions","Your roster screenshot"]};
 function wzOpen(){
   openSetup();$("setup").dataset.mode="wiz";WZ.n=1;wzGo(1);
 }
@@ -3805,17 +3864,20 @@ function wzGo(n){
   const nx=$("wzNext"),bk=$("wzBack");
   bk.hidden=WZ.n===1;bk.textContent=WZ.n===WZ.total?"Later":"‹ Back";
   nx.hidden=WZ.n===WZ.total;
-  nx.textContent=WZ.n===1?(GC.cals.length?"Next":"Skip for now"):"Next";
+  nx.textContent=WZ.n===1?((GC.cals.length||(MS.cals&&MS.cals.length)||WZ.apple)?"Next":"Skip for now"):"Next";
   if(WZ.n===1)wzCalMsg();
   $("setup").querySelector(".sheet").scrollTop=0;
 }
 function wzCalMsg(){
-  $("wzCalMsg").textContent=GC.cals.length?"✓ Connected to Google Calendar.":"";
-  $("wzGcal").hidden=!!GC.cals.length;
-  $("wzNext").textContent=GC.cals.length?"Next":"Skip for now";
+  const g=GC.cals.length>0,m=!!(MS.cals&&MS.cals.length);
+  if(g||m)$("wzCalMsg").textContent="✓ Connected to "+(g&&m?"Google Calendar and Outlook":g?"Google Calendar":"Outlook")+".";
+  $("wzGcal").hidden=g;$("wzMs").hidden=m;
+  $("wzNext").textContent=(g||m||WZ.apple)?"Next":"Skip for now";
 }
 $("wzNext").addEventListener("click",()=>{if(WZ.n===3)suApply();wzGo(WZ.n+1)});
 $("wzBack").addEventListener("click",()=>{if(WZ.n===WZ.total){suApply();closeSetup();return}wzGo(WZ.n-1)});
+$("wzMs").addEventListener("click",async()=>{$("wzCalMsg").textContent="Opening Outlook…";try{await msConnect()}catch(e){}wzCalMsg();if(!(MS.cals&&MS.cals.length)){const t=$("msStatus")&&$("msStatus").textContent;if(t)$("wzCalMsg").textContent=t}});
+$("wzApple").addEventListener("click",()=>{WZ.apple=true;$("wzCalMsg").textContent="✓ Apple Calendar: once your roster is read, tap “Apple Calendar” and it adds your shifts. Nothing to sign in to.";$("wzNext").textContent="Next"});
 $("wzGcal").addEventListener("click",async()=>{$("wzCalMsg").textContent="Opening Google…";try{await gcConnect()}catch(e){}wzCalMsg();if(!GC.cals.length)$("wzCalMsg").textContent=$("gcStatus").textContent});
 $("wzShot").addEventListener("click",()=>{suApply();lsSet("rosterWizTimes","1");closeSetup();if(window.go)go("roster");$("file").click()});
 
@@ -4077,6 +4139,7 @@ flow();
     bub.style.width=w+"px";const bh=bub.offsetHeight;
     let top=r.top-bh-14,below=false;
     if(top<8||pref==="below"){top=r.bottom+14;below=true}
+    if(below&&top+bh>vh-8&&r.top-bh-14>=8){top=r.top-bh-14;below=false}
     if(top+bh>vh-8)top=Math.max(8,vh-bh-8);
     let left=Math.min(Math.max(12,r.left+r.width/2-w/2),vw-w-12);
     bub.style.top=top+"px";bub.style.left=left+"px";
@@ -4133,11 +4196,132 @@ $("helpTour").addEventListener("click",()=>tourOpen());
 $("hubTour").addEventListener("click",e=>{e.preventDefault();tourOpen()});
 $("hubPay").addEventListener("click",e=>{e.preventDefault();openSetup()});
 $("hubTimes").addEventListener("click",e=>{e.preventDefault();go("roster");const b=$("stBox");b.open=true;setTimeout(()=>b.scrollIntoView({block:"start"}),80)});
+/* ---------- Plan the next roster: wish list with calendar events and public holidays alongside ---------- */
+(function(){
+  const HOLNAMES={"12-24":"Christmas Eve (from 7pm)","12-25":"Christmas Day","12-26":"Proclamation Day","12-28":"Proclamation Day holiday","12-31":"New Year’s Eve (from 7pm)","01-01":"New Year’s Day","01-26":"Australia Day","03-08":"Adelaide Cup Day","03-26":"Good Friday","03-27":"Easter Saturday","03-28":"Easter Sunday","03-29":"Easter Monday","04-25":"Anzac Day","06-14":"King’s Birthday","10-04":"Labour Day"};
+  const holName=d=>HOLNAMES[key(d).slice(5)]||"Public holiday";
+  const EXTRA={RDO:"Rostered day off",AL:"Annual leave"};
+  let start=null,len=28,events=[],src="",token=0,showAll=false;
+  const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+  const lsKey=()=>"rosterPlan:"+key(start);
+  const load=()=>{try{return JSON.parse(lsGet(lsKey())||"{}")||{}}catch(e){return {}}};
+  const store=o=>lsSet(lsKey(),JSON.stringify(o));
+  const dayList=()=>Array.from({length:len},(_,i)=>addD(start,i));
+  function defaults(){
+    len=days.length||28;
+    start=days.length?addD(days[days.length-1].date,1):new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate());
+  }
+  async function googleRange(w0,w1){
+    const use=GC.cals.filter(c=>c.selected!==false),out=[];
+    for(const c of use){
+      let page="",guard=0;
+      do{
+        const q=new URLSearchParams({timeMin:w0.toISOString(),timeMax:w1.toISOString(),singleEvents:"true",orderBy:"startTime",maxResults:"250"});
+        if(page)q.set("pageToken",page);
+        const r=await gcApi("/calendars/"+encodeURIComponent(c.id)+"/events?"+q);
+        (r.items||[]).forEach(it=>{
+          if(it.status==="cancelled")return;
+          if(it.extendedProperties&&it.extendedProperties.private&&it.extendedProperties.private.rosterApp==="1")return;
+          const me=(it.attendees||[]).find(a=>a.self);if(me&&me.responseStatus==="declined")return;
+          const all=!!(it.start&&it.start.date);
+          out.push({t:it.summary||"(busy)",s:all?toDate(it.start.date):new Date(it.start.dateTime),e:all?toDate(it.end.date):new Date(it.end.dateTime),all,ex:[]});
+        });
+        page=r.nextPageToken||"";
+      }while(page&&++guard<8);
+    }
+    return out.map(ev=>({t:ev.t,s:ev.s,e:ev.e,all:ev.all}));
+  }
+  async function getEvents(){
+    const w0=start,w1=addD(start,len);
+    if(GC.cals&&GC.cals.length){
+      try{return{src:"Google Calendar",items:await googleRange(w0,w1)}}catch(e){}
+    }
+    if(calEvents.length)return{src:"your loaded calendar file",items:calEvents.flatMap(ev=>expand(ev,w0,w1))};
+    return{src:"",items:[]};
+  }
+  const evOn=d=>{const a=new Date(d.getFullYear(),d.getMonth(),d.getDate()),b=addD(a,1);return events.filter(e=>e.s<b&&(e.e>a||(e.e.getTime()===e.s.getTime()&&e.s>=a))).sort((x,y)=>(x.all===y.all?x.s-y.s:x.all?-1:1))};
+  const evLabel=e=>(e.all?"":t12(e.s).replace(":00","").toLowerCase().replace(" ","")+" ")+e.t;
+  const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
+  function optionsFor(sel){
+    sel.append(new Option("—",""));
+    ORDER.forEach(k=>sel.append(new Option(k+(SHIFTS[k]?" · "+SHIFTS[k].name:(k==="X"?" · Day off":"")),k)));
+    Object.keys(EXTRA).forEach(k=>{if(ORDER.indexOf(k)<0)sel.append(new Option(k+" · "+EXTRA[k],k))});
+  }
+  function render(){
+    const dl=dayList(),H=hols(),plan=load(),last=addD(start,len-1);
+    $("plTitle").textContent=fdate(start)+" to "+fdate(last);
+    $("plLen").textContent=" "+Math.round(len/7*10)/10+" weeks";
+    $("plStart").value=key(start);
+    // holidays
+    const hl=dl.filter(d=>H[key(d)]!==undefined);
+    $("plHol").hidden=!hl.length;
+    const hb=$("plHolList");hb.replaceChildren();
+    hl.forEach(d=>{const r=el("div","plhl");r.append(el("strong","",fdate(d)),el("span","",holName(d)+(H[key(d)]?" (part day)":"")));hb.append(r)});
+    // days
+    const box=$("plDays");box.replaceChildren();
+    dl.forEach(d=>{
+      const k=key(d),r=el("div","plrow"+(H[k]!==undefined?" ph":"")+([0,6].includes(d.getDay())?" we":""));r.id="pl_"+k;
+      r.append(el("div","pld",fdate(d)));
+      const mid=el("div","plm");
+      if(H[k]!==undefined)mid.append(el("span","chip hol",holName(d)));
+      const es=evOn(d);
+      es.slice(0,2).forEach(e=>mid.append(el("span","chip ev",evLabel(e))));
+      if(es.length>2)mid.append(el("span","chip more","+"+(es.length-2)+" more"));
+      r.append(mid);
+      const s=document.createElement("select");s.setAttribute("aria-label","Shift for "+fdate(d));optionsFor(s);s.value=plan[k]||"";
+      s.addEventListener("change",()=>{const o=load();if(s.value)o[k]=s.value;else delete o[k];store(o);summary()});
+      r.append(s);box.append(r);
+    });
+    // shortlist
+    const items=[];
+    dl.forEach(d=>{if(H[key(d)]!==undefined)items.push({d,t:holName(d),hol:true});evOn(d).forEach(e=>items.push({d,t:evLabel(e),hol:false}))});
+    const sl=$("plShortList");sl.replaceChildren();sl.className="";
+    if(!items.length){sl.className="hint";sl.textContent=src?"Nothing on your calendar in this period.":"No calendar connected yet.";}
+    const lim=showAll?items.length:6;
+    items.slice(0,lim).forEach(it=>{const a=el("a","plsl");a.href="#planner";a.append(el("strong","",fdate(it.d)),el("span",it.hol?"hol":"",it.t));a.addEventListener("click",ev=>{ev.preventDefault();const row=$("pl_"+key(it.d));if(row){row.scrollIntoView({block:"center",behavior:"smooth"});row.classList.add("flash");setTimeout(()=>row.classList.remove("flash"),1400)}});sl.append(a)});
+    $("plShortMore").hidden=items.length<=6;$("plShortMore").textContent=showAll?"Show fewer":"Show all "+items.length;
+    summary();
+  }
+  function summary(){
+    const plan=load(),dl=dayList(),cnt={};
+    dl.forEach(d=>{const c=plan[key(d)];if(c)cnt[c]=(cnt[c]||0)+1});
+    const parts=Object.keys(cnt).map(k=>k+" × "+cnt[k]);
+    $("plSum").textContent=parts.length?"So far: "+parts.join(", ")+" ("+Object.values(cnt).reduce((a,b)=>a+b,0)+" of "+len+" days planned)":"Nothing planned yet.";
+    const arr=dl.map(d=>{const c=plan[key(d)]||"";return{date:d,code:SHIFTS[c]?c:"X"}});
+    let fl=[];try{fl=flagsFor(arr)}catch(e){}
+    const fb=$("plFlags");fb.replaceChildren();
+    if(fl.length){fb.append(el("div","",""));const t=el("div","","Heads up");t.style.cssText="font-weight:600;margin-top:12px";fb.append(t);fl.forEach(x=>fb.append(el("div","ph bad",x)))}
+  }
+  async function refresh(){
+    const my=++token;
+    $("plSrc").textContent="Reading your calendar…";
+    const r=await getEvents();
+    if(my!==token)return;
+    events=r.items;src=r.src;
+    const s=$("plSrc");s.replaceChildren();
+    if(src)s.append(document.createTextNode("Showing events from "+src+"."));
+    else{s.append(document.createTextNode("No calendar connected. "));const a=el("a","","Connect Google or load a calendar file"),n=document.createTextNode(" to see your events here.");a.href="#calendar";s.append(a,n)}
+    render();
+  }
+  function setStart(d,n){start=d;if(n)len=n;showAll=false;render();refresh()}
+  $("plPrev").addEventListener("click",()=>setStart(addD(start,-len)));
+  $("plNext").addEventListener("click",()=>setStart(addD(start,len)));
+  $("plStart").addEventListener("change",()=>{const v=$("plStart").value;if(/^\d{4}-\d{2}-\d{2}$/.test(v)){const p=v.split("-").map(Number);setStart(new Date(p[0],p[1]-1,p[2]))}});
+  $("plShortMore").addEventListener("click",()=>{showAll=!showAll;render()});
+  $("plClear").addEventListener("click",()=>{store({});render()});
+  let opened=false;
+  function open(){if(!opened||!start){defaults();opened=true}render();refresh()}
+  addEventListener("hashchange",()=>{if((location.hash||"")==="#planner")open()});
+  if((location.hash||"")==="#planner")open();
+  window.plannerOpen=open;
+  new MutationObserver(()=>{if(!days.length||opened)return}).observe(document.body,{childList:true});
+})();
+
 /* ---------- Pages ---------- */
 (function(){
-  const routes={roster:"page-roster",pay:"page-pay",swaps:"page-swaps",settings:"page-settings",calendar:"page-calendar",plan:"page-plan",terms:"page-terms",privacy:"page-privacy",help:"page-help"};
+  const routes={roster:"page-roster",pay:"page-pay",swaps:"page-swaps",settings:"page-settings",calendar:"page-calendar",plan:"page-plan",terms:"page-terms",privacy:"page-privacy",help:"page-help",planner:"page-planner"};
   const alias={swap:"swaps",gcal:"calendar",chk:"roster",pay:"pay"};
-  const titles={roster:"Roster",pay:"Pay estimate",swaps:"Swap a shift",settings:"Setup",calendar:"Calendar",plan:"Plan",terms:"Terms of use",privacy:"Privacy policy",help:"Help"};
+  const titles={roster:"Roster",pay:"Pay estimate",swaps:"Swap a shift",settings:"Setup",calendar:"Calendar",plan:"My Account",planner:"Roster Planner",terms:"Terms of use",privacy:"Privacy policy",help:"Help"};
   const links=[...document.querySelectorAll(".tabs a,.tabbar a")];const tabFor=c=>({calendar:"settings",help:"settings",plan:"settings"}[c]||c);
   const cur=()=>{let h=(location.hash||"").replace("#","");h=alias[h]||h;h=routes[h]?h:"roster";if(window.pageLocked&&pageLocked(h))h="plan";return h};
   function show(scroll){
